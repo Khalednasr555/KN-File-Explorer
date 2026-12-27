@@ -29,7 +29,7 @@ jobs:
           workspaces: ". -> target/dist"
       # `cargo xtask build` regenerates THIRD_PARTY_LICENSES.md with cargo-about;
       # the exe embeds it for Settings > About > Licenses.
-      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b # v2.91.7
         with:
           tool: cargo-about
       # The installer (installer/kn-file-explorer.iss) needs Inno Setup 6.7.4+.

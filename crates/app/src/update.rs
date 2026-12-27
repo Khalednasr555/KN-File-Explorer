@@ -169,7 +169,7 @@ pub(crate) const ARCH_SUFFIX: &str = if cfg!(target_arch = "aarch64") {
 /// Whether `name` is the release asset for `version` that ends in `suffix` (what follows
 /// `arke-<version>`: `.exe`, `-arm64-setup.exe`, `-linux-x86_64.tar.gz`, see [`asset_suffix`]).
 fn is_exe_for(name: &str, version: &str, suffix: &str) -> bool {
-    name.eq_ignore_ascii_case(&format!("arke-{version}{suffix}"))
+    name.eq_ignore_ascii_case(&format!("kn-file-explorer-{version}{suffix}"))
 }
 
 /// The end of a Linux release tarball's name; the program in it is [`TARBALL_PROGRAM`].
@@ -187,7 +187,7 @@ pub(crate) fn is_tarball(path: &Path) -> bool {
         .is_some_and(|name| name.to_string_lossy().ends_with(TARBALL_EXTENSION))
 }
 
-/// Added to the asset name for the installer (`installer/arke.iss`): `arke-<version>-setup.exe`,
+/// Added to the asset name for the installer (`installer/kn-file-explorer.iss`): `arke-<version>-setup.exe`,
 /// `arke-<version>-arm64-setup.exe`.
 const SETUP_SUFFIX: &str = "-setup";
 
@@ -302,7 +302,7 @@ pub(crate) fn check(channel: Channel) -> Result<Option<Release>, UpdateError> {
 
 /// Release asset name of the notes Arke shows about `version` (`cargo xtask publish` signs it).
 fn notes_asset(version: &str) -> String {
-    format!("arke-{version}-notes.md")
+    format!("kn-file-explorer-{version}-notes.md")
 }
 
 /// `release` with the notes from the signed notes file instead of the release's text, which
@@ -395,7 +395,7 @@ fn pick_from_feed_for(
             continue;
         }
         let number = tag.strip_prefix('v').unwrap_or(tag);
-        let exe_name = format!("arke-{number}{suffix}");
+        let exe_name = format!("kn-file-explorer-{number}{suffix}");
         let exe_url = format!("https://github.com/{repo}/releases/download/{tag}/{exe_name}");
         let content = entry
             .split_once("<content type=\"html\">")
@@ -490,8 +490,8 @@ fn asset_extension(name: &str) -> &'static str {
     }
 }
 
-/// Where `target` downloads to until it is complete: `arke-0.5.0.part` for `arke-0.5.0.exe`,
-/// `arke-0.5.0-linux-x86_64.part` for `arke-0.5.0-linux-x86_64.tar.gz`.
+/// Where `target` downloads to until it is complete: `kn-file-explorer-0.5.0.part` for `kn-file-explorer-0.5.0.exe`,
+/// `kn-file-explorer-0.5.0-linux-x86_64.part` for `kn-file-explorer-0.5.0-linux-x86_64.tar.gz`.
 fn part_path(target: &Path) -> PathBuf {
     let name = target
         .file_name()
@@ -892,7 +892,7 @@ fn free_old(old: &Path) {
 }
 
 /// Deletes what earlier updates left of the program `exe`: `.old` and what [`free_old`] moved
-/// aside, and `.kept` by the installer (`installer/arke.iss`). What still runs stays until the
+/// aside, and `.kept` by the installer (`installer/kn-file-explorer.iss`). What still runs stays until the
 /// next start.
 fn delete_old(exe: &Path) {
     let (Some(dir), Some(name)) = (exe.parent(), exe.file_name().and_then(|n| n.to_str())) else {
@@ -938,7 +938,7 @@ pub(crate) fn setup_failed_on(version: &str) -> bool {
 }
 
 /// The version a mark in the updates folder says the installer failed on: the download's name and
-/// `.failed` (`installer/arke.iss`, `AfterFailure`).
+/// `.failed` (`installer/kn-file-explorer.iss`, `AfterFailure`).
 fn failed_number<'a>(name: &'a str, suffix: &str) -> Option<&'a str> {
     downloaded_number(name.strip_suffix(".failed")?, suffix)
 }
@@ -986,8 +986,8 @@ pub(crate) fn downloaded_version(name: &str, suffix: &str) -> Option<Version> {
 
 /// [`downloaded_version`] as written in the name (`0.4.0-rc.2`).
 pub(crate) fn downloaded_number<'a>(name: &'a str, suffix: &str) -> Option<&'a str> {
-    let version = name.strip_prefix("arke-")?.strip_suffix(suffix)?;
-    // `arke-0.4.0-setup.exe` is no single exe of a version `0.4.0-setup`.
+    let version = name.strip_prefix("kn-file-explorer-")?.strip_suffix(suffix)?;
+    // `kn-file-explorer-0.4.0-setup.exe` is no single exe of a version `0.4.0-setup`.
     if version.ends_with(SETUP_SUFFIX) || version.ends_with("-arm64") {
         return None;
     }
@@ -1116,13 +1116,13 @@ impl PackageManager {
     /// Command that updates Arke through this package manager.
     pub(crate) const fn update_command(self) -> &'static str {
         match self {
-            Self::Scoop => "scoop update arke",
-            Self::Winget => "winget upgrade Koimsurai.Arke",
-            Self::Apt => "sudo apt install --only-upgrade arke",
-            Self::Dnf => "sudo dnf upgrade arke",
-            Self::Zypper => "sudo zypper update arke",
+            Self::Scoop => "scoop update kn-file-explorer",
+            Self::Winget => "winget upgrade KhaledNasr.KNFileExplorer",
+            Self::Apt => "sudo apt install --only-upgrade kn-file-explorer",
+            Self::Dnf => "sudo dnf upgrade kn-file-explorer",
+            Self::Zypper => "sudo zypper update kn-file-explorer",
             Self::Pacman => "sudo pacman -Syu",
-            Self::Nix => "nix profile upgrade arke",
+            Self::Nix => "nix profile upgrade kn-file-explorer",
             Self::NixOs => "sudo nixos-rebuild switch --upgrade",
             // The usual AUR helpers (yay, paru) take pacman's options.
             Self::Aur => "yay -Syu",
@@ -1136,15 +1136,15 @@ impl PackageManager {
     )]
     pub(crate) const fn uninstall_command(self) -> &'static str {
         match self {
-            Self::Scoop => "scoop uninstall arke",
-            Self::Winget => "winget uninstall Koimsurai.Arke",
-            Self::Apt => "sudo apt remove arke",
-            Self::Dnf => "sudo dnf remove arke",
-            Self::Zypper => "sudo zypper remove arke",
-            Self::Pacman => "sudo pacman -R arke",
-            Self::Nix => "nix profile remove arke",
+            Self::Scoop => "scoop uninstall kn-file-explorer",
+            Self::Winget => "winget uninstall KhaledNasr.KNFileExplorer",
+            Self::Apt => "sudo apt remove kn-file-explorer",
+            Self::Dnf => "sudo dnf remove kn-file-explorer",
+            Self::Zypper => "sudo zypper remove kn-file-explorer",
+            Self::Pacman => "sudo pacman -R kn-file-explorer",
+            Self::Nix => "nix profile remove kn-file-explorer",
             Self::NixOs => "sudo nixos-rebuild switch",
-            Self::Aur => "sudo pacman -R arke-bin",
+            Self::Aur => "sudo pacman -R kn-file-explorer-bin",
         }
     }
 }
@@ -1177,7 +1177,7 @@ pub(crate) fn package_manager() -> Option<PackageManager> {
 }
 
 /// Arke's own package repositories (github.com/Koimsurai/arke-packages): how to add them.
-pub(crate) const REPOSITORY_URL: &str = "https://github.com/Koimsurai/arke-packages#readme";
+pub(crate) const REPOSITORY_URL: &str = "https://github.com/Khalednasr555/KN-File-Explorer#readme";
 
 /// Whether this Arke is one of its releases' own packages, installed with no Arke package
 /// repository set up: its package manager then never sees a new version. A distribution's own
@@ -1646,7 +1646,7 @@ fn run_setup(exe: &Path, cx: &mut App) {
     .detach();
 }
 
-/// The installer's flags for an update: no wizard, no questions (`installer/arke.iss`).
+/// The installer's flags for an update: no wizard, no questions (`installer/kn-file-explorer.iss`).
 pub(crate) const SETUP_SILENT: [&str; 3] = ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"];
 /// With [`SETUP_SILENT`] for a per-user install: no RedirectionGuard. Inno Setup would pass it on
 /// to the Arke it starts, which then couldn't open junctions a standard user made (#406), and a
@@ -1698,7 +1698,7 @@ pub(crate) fn setup_args(setup: &Path, per_user: bool, elevated: bool) -> Vec<&'
     flags
 }
 
-/// Where the installer keeps its log when it fails (`installer/arke.iss`, `AfterFailure`):
+/// Where the installer keeps its log when it fails (`installer/kn-file-explorer.iss`, `AfterFailure`):
 /// `setup-failed.log` beside Arke's own log.
 pub(crate) fn setup_failed_log() -> Option<PathBuf> {
     crate::crashlog::log_path().map(|log| log.with_file_name("setup-failed.log"))
@@ -2033,7 +2033,7 @@ mod tests {
             package_manager_for(Path::new(p), &roots)
         };
         assert_eq!(
-            pm(r"C:\Users\me\scoop\apps\arke\current\arke.exe", &[]),
+            pm(r"C:\Users\me\scoop\apps\kn-file-explorer\current\kn-file-explorer.exe", &[]),
             Some(PackageManager::Scoop)
         );
         assert_eq!(
@@ -2042,7 +2042,7 @@ mod tests {
         );
         assert_eq!(
             pm(
-                r"C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\Koimsurai.Arke_x\arke.exe",
+                r"C:\Users\me\AppData\Local\Microsoft\WinGet\Packages\KhaledNasr.KNFileExplorer_x\kn-file-explorer.exe",
                 &[]
             ),
             Some(PackageManager::Winget)
@@ -2091,14 +2091,14 @@ mod tests {
     fn picks_the_newest_release_the_channel_can_see() {
         let json = r#"[
           {"tag_name":"v0.3.0-nightly.20261112","draft":false,"body":"n","html_url":"p3",
-           "assets":[{"name":"arke-0.3.0-nightly.20261112.exe","browser_download_url":"u3","size":3},
-                     {"name":"arke-0.3.0-nightly.20261112.exe.sha256","browser_download_url":"s3"}]},
+           "assets":[{"name":"kn-file-explorer-0.3.0-nightly.20261112.exe","browser_download_url":"u3","size":3},
+                     {"name":"kn-file-explorer-0.3.0-nightly.20261112.exe.sha256","browser_download_url":"s3"}]},
           {"tag_name":"v0.2.0-rc.1","draft":false,"body":"r","html_url":"p2",
-           "assets":[{"name":"arke-0.2.0-rc.1.exe","browser_download_url":"u2","size":2}]},
+           "assets":[{"name":"kn-file-explorer-0.2.0-rc.1.exe","browser_download_url":"u2","size":2}]},
           {"tag_name":"v0.2.0","draft":true,"body":"","html_url":"",
-           "assets":[{"name":"arke-0.2.0.exe","browser_download_url":"x","size":1}]},
+           "assets":[{"name":"kn-file-explorer-0.2.0.exe","browser_download_url":"x","size":1}]},
           {"tag_name":"v0.1.5","draft":false,"body":"s","html_url":"p1",
-           "assets":[{"name":"arke-0.1.5.exe","browser_download_url":"u1","size":1}]}
+           "assets":[{"name":"kn-file-explorer-0.1.5.exe","browser_download_url":"u1","size":1}]}
         ]"#;
         // The x64 exe's assets, whatever system the test runs on.
         let pick =
@@ -2150,14 +2150,14 @@ mod tests {
 
         let stable = pick_from_feed_for(&feed, "o/r", Channel::Stable, &current, ".exe").unwrap();
         assert_eq!(stable.version, "0.6.1");
-        assert_eq!(stable.exe_name, "arke-0.6.1.exe");
+        assert_eq!(stable.exe_name, "kn-file-explorer-0.6.1.exe");
         assert_eq!(
             stable.exe_url,
-            "https://github.com/o/r/releases/download/v0.6.1/arke-0.6.1.exe"
+            "https://github.com/o/r/releases/download/v0.6.1/kn-file-explorer-0.6.1.exe"
         );
         assert_eq!(
             stable.sha_url.as_deref(),
-            Some("https://github.com/o/r/releases/download/v0.6.1/arke-0.6.1.exe.sha256")
+            Some("https://github.com/o/r/releases/download/v0.6.1/kn-file-explorer-0.6.1.exe.sha256")
         );
         assert_eq!(stable.page, "https://github.com/o/r/releases/tag/v0.6.1");
         assert_eq!(
@@ -2170,7 +2170,7 @@ mod tests {
         assert_eq!(rc.version, "0.6.2-rc.1");
         assert_eq!(
             rc.exe_url,
-            "https://github.com/o/r/releases/download/v0.6.2-rc.1/arke-0.6.2-rc.1-arm64-setup.exe"
+            "https://github.com/o/r/releases/download/v0.6.2-rc.1/kn-file-explorer-0.6.2-rc.1-arm64-setup.exe"
         );
         // A tarball only where the page's download table links it: 0.6.1 shipped for Windows
         // alone, 0.6.2-rc.1 for Linux too.
@@ -2180,7 +2180,7 @@ mod tests {
             entry(
                 "v0.6.2-rc.1",
                 "&lt;a href=&quot;https://github.com/o/r/releases/download/v0.6.2-rc.1/\
-                 arke-0.6.2-rc.1-linux-x86_64.tar.gz&quot;&gt;tar.gz&lt;/a&gt;"
+                 kn-file-explorer-0.6.2-rc.1-linux-x86_64.tar.gz&quot;&gt;tar.gz&lt;/a&gt;"
             ),
             entry("v0.6.1", notes),
         );
@@ -2189,8 +2189,8 @@ mod tests {
         assert_eq!(
             (tarball.exe_name.as_str(), tarball.sig_url.as_str()),
             (
-                "arke-0.6.2-rc.1-linux-x86_64.tar.gz",
-                "https://github.com/o/r/releases/download/v0.6.2-rc.1/arke-0.6.2-rc.1-linux-x86_64.tar.gz.minisig"
+                "kn-file-explorer-0.6.2-rc.1-linux-x86_64.tar.gz",
+                "https://github.com/o/r/releases/download/v0.6.2-rc.1/kn-file-explorer-0.6.2-rc.1-linux-x86_64.tar.gz.minisig"
             )
         );
         assert!(pick_from_feed_for(&feed, "o/r", Channel::Stable, &v("0.6.1"), ".exe").is_none());
@@ -2302,7 +2302,7 @@ mod tests {
     fn live_download_through_a_proxy() {
         let proxy = std::env::var("ARKE_TEST_PROXY").expect("ARKE_TEST_PROXY=host:port");
         crate::update_route::set(&proxy);
-        let url = "https://github.com/Koimsurai/Arke/releases/download/v0.8.1/arke-0.8.1-setup.exe";
+        let url = "https://github.com/Koimsurai/Arke/releases/download/v0.8.1/kn-file-explorer-0.8.1-setup.exe";
         let tmp_dir = tempfile::tempdir().unwrap();
         let path = tmp_dir.path().join("arke-live-route.exe");
         let mut file = std::fs::OpenOptions::new()
@@ -2341,12 +2341,12 @@ mod tests {
     fn picks_the_exe_for_this_architecture() {
         let json = r#"[
           {"tag_name":"v0.3.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.3.0-arm64.exe","browser_download_url":"a","size":2},
-                     {"name":"arke-0.3.0-arm64.exe.sha256","browser_download_url":"as"},
-                     {"name":"arke-0.3.0.exe","browser_download_url":"x","size":1},
-                     {"name":"arke-0.3.0.exe.sha256","browser_download_url":"xs"}]},
+           "assets":[{"name":"kn-file-explorer-0.3.0-arm64.exe","browser_download_url":"a","size":2},
+                     {"name":"kn-file-explorer-0.3.0-arm64.exe.sha256","browser_download_url":"as"},
+                     {"name":"kn-file-explorer-0.3.0.exe","browser_download_url":"x","size":1},
+                     {"name":"kn-file-explorer-0.3.0.exe.sha256","browser_download_url":"xs"}]},
           {"tag_name":"v0.2.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.2.0.exe","browser_download_url":"old","size":1}]}
+           "assets":[{"name":"kn-file-explorer-0.2.0.exe","browser_download_url":"old","size":1}]}
         ]"#;
         let current = v("0.1.0");
         let x64 = pick_for(json, Channel::Stable, &current, ".exe").unwrap();
@@ -2363,7 +2363,7 @@ mod tests {
         assert!(pick_for(json, Channel::Stable, &v("0.3.0"), "-arm64.exe").is_none());
         assert_eq!(
             pick_for(
-                &json.replace("arke-0.3.0-arm64", "gone"),
+                &json.replace("kn-file-explorer-0.3.0-arm64", "gone"),
                 Channel::Stable,
                 &current,
                 "-arm64.exe"
@@ -2377,12 +2377,12 @@ mod tests {
     fn an_installed_copy_updates_through_the_installer() {
         let json = r#"[
           {"tag_name":"v0.4.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.4.0.exe","browser_download_url":"x","size":1},
-                     {"name":"arke-0.4.0-setup.exe","browser_download_url":"s","size":3},
-                     {"name":"arke-0.4.0-setup.exe.sha256","browser_download_url":"ss"},
-                     {"name":"arke-0.4.0-arm64-setup.exe","browser_download_url":"as","size":4}]},
+           "assets":[{"name":"kn-file-explorer-0.4.0.exe","browser_download_url":"x","size":1},
+                     {"name":"kn-file-explorer-0.4.0-setup.exe","browser_download_url":"s","size":3},
+                     {"name":"kn-file-explorer-0.4.0-setup.exe.sha256","browser_download_url":"ss"},
+                     {"name":"kn-file-explorer-0.4.0-arm64-setup.exe","browser_download_url":"as","size":4}]},
           {"tag_name":"v0.3.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.3.0.exe","browser_download_url":"old","size":1}]}
+           "assets":[{"name":"kn-file-explorer-0.3.0.exe","browser_download_url":"old","size":1}]}
         ]"#;
         let current = v("0.2.0");
         let setup = pick_for(json, Channel::Stable, &current, "-setup.exe").unwrap();
@@ -2392,22 +2392,22 @@ mod tests {
                 setup.sha_url.as_deref(),
                 setup.exe_name.as_str()
             ),
-            ("s", Some("ss"), "arke-0.4.0-setup.exe")
+            ("s", Some("ss"), "kn-file-explorer-0.4.0-setup.exe")
         );
         let arm = pick_for(json, Channel::Stable, &current, "-arm64-setup.exe").unwrap();
         assert_eq!(arm.exe_url, "as");
         // Releases from before the installer have none: an installed copy waits for one.
         assert!(pick_for(json, Channel::Stable, &v("0.4.0"), "-setup.exe").is_none());
-        assert!(is_setup(Path::new(r"C:\u\arke-0.4.0-setup.exe")));
-        assert!(is_setup(Path::new(r"C:\u\arke-0.4.0-arm64-setup.exe")));
-        assert!(!is_setup(Path::new(r"C:\u\arke-0.4.0.exe")));
+        assert!(is_setup(Path::new(r"C:\u\kn-file-explorer-0.4.0-setup.exe")));
+        assert!(is_setup(Path::new(r"C:\u\kn-file-explorer-0.4.0-arm64-setup.exe")));
+        assert!(!is_setup(Path::new(r"C:\u\kn-file-explorer-0.4.0.exe")));
     }
 
     #[test]
     fn a_new_exe_that_cant_start_is_rolled_back() {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
-        let exe = dir.join("arke.exe");
+        let exe = dir.join("kn-file-explorer.exe");
         // What `install` leaves: the new exe in place, the running one beside it as .old.
         std::fs::write(&exe, b"new").unwrap();
         std::fs::write(old_path(&exe), b"old").unwrap();
@@ -2423,28 +2423,28 @@ mod tests {
     #[test]
     fn reads_the_version_of_a_finished_download() {
         let at = |name: &str, suffix: &str| downloaded_version(name, suffix).map(|v| v.core);
-        assert_eq!(at("arke-0.4.0.exe", ".exe"), Some((0, 4, 0)));
+        assert_eq!(at("kn-file-explorer-0.4.0.exe", ".exe"), Some((0, 4, 0)));
         assert_eq!(
-            at("arke-0.4.0-rc.2-arm64-setup.exe", "-arm64-setup.exe"),
+            at("kn-file-explorer-0.4.0-rc.2-arm64-setup.exe", "-arm64-setup.exe"),
             Some((0, 4, 0))
         );
         assert_eq!(
-            downloaded_version("arke-0.4.0-rc.2.exe", ".exe").map(|v| v.channel()),
+            downloaded_version("kn-file-explorer-0.4.0-rc.2.exe", ".exe").map(|v| v.channel()),
             Some(Channel::Rc)
         );
         let linux = "-linux-x86_64.tar.gz";
         assert_eq!(
-            at("arke-0.4.0-rc.2-linux-x86_64.tar.gz", linux),
+            at("kn-file-explorer-0.4.0-rc.2-linux-x86_64.tar.gz", linux),
             Some((0, 4, 0))
         );
         // Another copy's kind of download isn't this one's.
-        assert_eq!(at("arke-0.4.0-setup.exe", ".exe"), None);
-        assert_eq!(at("arke-0.4.0-arm64.exe", ".exe"), None);
-        assert_eq!(at("arke-0.4.0.exe", "-setup.exe"), None);
-        assert_eq!(at("arke-0.4.0.part", ".exe"), None);
+        assert_eq!(at("kn-file-explorer-0.4.0-setup.exe", ".exe"), None);
+        assert_eq!(at("kn-file-explorer-0.4.0-arm64.exe", ".exe"), None);
+        assert_eq!(at("kn-file-explorer-0.4.0.exe", "-setup.exe"), None);
+        assert_eq!(at("kn-file-explorer-0.4.0.part", ".exe"), None);
         assert_eq!(at("notes.txt", ".exe"), None);
-        assert_eq!(at("arke-0.4.0-linux-aarch64.tar.gz", linux), None);
-        assert_eq!(at("arke-0.4.0-linux-x86_64.tar.gz", ".exe"), None);
+        assert_eq!(at("kn-file-explorer-0.4.0-linux-aarch64.tar.gz", linux), None);
+        assert_eq!(at("kn-file-explorer-0.4.0-linux-x86_64.tar.gz", ".exe"), None);
     }
 
     /// Each system updates from its own kind of file: Linux from the tarball for its processor.
@@ -2455,7 +2455,7 @@ mod tests {
             // As a whole name: the x64 exe's suffix is `.exe` alone, which Path reads as a hidden
             // name without an extension.
             assert_eq!(
-                Path::new(&format!("arke-0.14.0{suffix}")).extension(),
+                Path::new(&format!("kn-file-explorer-0.14.0{suffix}")).extension(),
                 Some("exe".as_ref()),
                 "{suffix}"
             );
@@ -2471,11 +2471,11 @@ mod tests {
         }
         let json = r#"[
           {"tag_name":"v0.14.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.14.0.exe","browser_download_url":"x","size":1},
-                     {"name":"arke-0.14.0-linux-aarch64.tar.gz","browser_download_url":"a","size":2},
-                     {"name":"arke-0.14.0-linux-x86_64.tar.gz","browser_download_url":"t","size":3},
-                     {"name":"arke-0.14.0-linux-x86_64.tar.gz.sha256","browser_download_url":"ts"},
-                     {"name":"arke-0.14.0-linux-x86_64.deb","browser_download_url":"d","size":4}]}
+           "assets":[{"name":"kn-file-explorer-0.14.0.exe","browser_download_url":"x","size":1},
+                     {"name":"kn-file-explorer-0.14.0-linux-aarch64.tar.gz","browser_download_url":"a","size":2},
+                     {"name":"kn-file-explorer-0.14.0-linux-x86_64.tar.gz","browser_download_url":"t","size":3},
+                     {"name":"kn-file-explorer-0.14.0-linux-x86_64.tar.gz.sha256","browser_download_url":"ts"},
+                     {"name":"kn-file-explorer-0.14.0-linux-x86_64.deb","browser_download_url":"d","size":4}]}
         ]"#;
         let tarball =
             pick_for(json, Channel::Stable, &v("0.13.0"), "-linux-x86_64.tar.gz").unwrap();
@@ -2489,7 +2489,7 @@ mod tests {
         );
         // A release from before the Linux tarballs has nothing for a Linux copy.
         let windows_only = r#"[{"tag_name":"v0.14.0","draft":false,"body":"","html_url":"p",
-           "assets":[{"name":"arke-0.14.0.exe","browser_download_url":"x","size":1}]}]"#;
+           "assets":[{"name":"kn-file-explorer-0.14.0.exe","browser_download_url":"x","size":1}]}]"#;
         assert!(
             pick_for(
                 windows_only,
@@ -2499,9 +2499,9 @@ mod tests {
             )
             .is_none()
         );
-        assert!(is_tarball(Path::new("/u/arke-0.14.0-linux-x86_64.tar.gz")));
-        assert!(!is_tarball(Path::new(r"C:\u\arke-0.14.0.exe")));
-        assert!(!is_setup(Path::new("/u/arke-0.14.0-linux-x86_64.tar.gz")));
+        assert!(is_tarball(Path::new("/u/kn-file-explorer-0.14.0-linux-x86_64.tar.gz")));
+        assert!(!is_tarball(Path::new(r"C:\u\kn-file-explorer-0.14.0.exe")));
+        assert!(!is_setup(Path::new("/u/kn-file-explorer-0.14.0-linux-x86_64.tar.gz")));
     }
 
     /// A Linux copy that a distribution package put in place leaves updates to the package
@@ -2542,7 +2542,7 @@ mod tests {
         // In the Nix store: read-only, so Nix's even with no file saying so.
         assert_eq!(
             packaged_by(
-                Path::new("/nix/store/0abc-arke-0.13.0/bin/arke"),
+                Path::new("/nix/store/0abc-kn-file-explorer-0.13.0/bin/arke"),
                 None,
                 false
             ),
@@ -2635,7 +2635,7 @@ mod tests {
     fn swaps_in_the_program_of_a_release_tarball() {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
-        let tarball = dir.join("arke-0.14.0-linux-x86_64.tar.gz");
+        let tarball = dir.join("kn-file-explorer-0.14.0-linux-x86_64.tar.gz");
         {
             let file = std::fs::File::create(&tarball).unwrap();
             let gz = flate2::write::GzEncoder::new(file, flate2::Compression::fast());
@@ -2673,7 +2673,7 @@ mod tests {
             }
         }
         // A tarball without the program changes nothing.
-        let empty = dir.join("arke-0.15.0-linux-x86_64.tar.gz");
+        let empty = dir.join("kn-file-explorer-0.15.0-linux-x86_64.tar.gz");
         {
             let file = std::fs::File::create(&empty).unwrap();
             let gz = flate2::write::GzEncoder::new(file, flate2::Compression::fast());
@@ -2695,12 +2695,12 @@ mod tests {
     fn a_download_continues_from_a_part_file_named_after_it() {
         let dir = Path::new("/u");
         assert_eq!(
-            part_path(&dir.join("arke-0.5.0.exe")),
-            dir.join("arke-0.5.0.part")
+            part_path(&dir.join("kn-file-explorer-0.5.0.exe")),
+            dir.join("kn-file-explorer-0.5.0.part")
         );
         assert_eq!(
-            part_path(&dir.join("arke-0.5.0-linux-x86_64.tar.gz")),
-            dir.join("arke-0.5.0-linux-x86_64.part")
+            part_path(&dir.join("kn-file-explorer-0.5.0-linux-x86_64.tar.gz")),
+            dir.join("kn-file-explorer-0.5.0-linux-x86_64.part")
         );
     }
 
@@ -2711,24 +2711,24 @@ mod tests {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
         for name in [
-            "arke-0.3.0.exe",
-            "arke-0.4.0.exe",
-            "arke-0.5.0.exe",
-            "arke-0.6.0.exe",
-            "arke-0.6.0.exe.minisig",
-            "arke-0.5.0.exe.minisig",
-            "arke-0.7.0.part",
-            "arke-0.2.0.part",
-            "arke-0.6.0-setup.exe",
+            "kn-file-explorer-0.3.0.exe",
+            "kn-file-explorer-0.4.0.exe",
+            "kn-file-explorer-0.5.0.exe",
+            "kn-file-explorer-0.6.0.exe",
+            "kn-file-explorer-0.6.0.exe.minisig",
+            "kn-file-explorer-0.5.0.exe.minisig",
+            "kn-file-explorer-0.7.0.part",
+            "kn-file-explorer-0.2.0.part",
+            "kn-file-explorer-0.6.0-setup.exe",
             // The installer failed on these (a mark is only for a version still to come).
-            "arke-0.6.0.exe.failed",
-            "arke-0.3.0.exe.failed",
+            "kn-file-explorer-0.6.0.exe.failed",
+            "kn-file-explorer-0.3.0.exe.failed",
         ] {
             std::fs::write(dir.join(name), b"x").unwrap();
         }
         assert_eq!(failed_setups(&dir, &v("0.4.0"), ".exe"), ["0.6.0"]);
         let kept = keep_pending(&dir, &v("0.4.0"), ".exe");
-        assert_eq!(kept, Some(dir.join("arke-0.6.0.exe")));
+        assert_eq!(kept, Some(dir.join("kn-file-explorer-0.6.0.exe")));
         let mut left: Vec<String> = std::fs::read_dir(&dir)
             .unwrap()
             .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
@@ -2737,10 +2737,10 @@ mod tests {
         assert_eq!(
             left,
             [
-                "arke-0.6.0.exe",
-                "arke-0.6.0.exe.failed",
-                "arke-0.6.0.exe.minisig",
-                "arke-0.7.0.part"
+                "kn-file-explorer-0.6.0.exe",
+                "kn-file-explorer-0.6.0.exe.failed",
+                "kn-file-explorer-0.6.0.exe.minisig",
+                "kn-file-explorer-0.7.0.part"
             ]
         );
         assert_eq!(keep_pending(&dir, &v("0.7.0"), ".exe"), None, "all went in");
@@ -2748,17 +2748,17 @@ mod tests {
         // The same for Linux's tarballs.
         let linux = "-linux-x86_64.tar.gz";
         for name in [
-            "arke-0.5.0-linux-x86_64.tar.gz",
-            "arke-0.5.0-linux-x86_64.tar.gz.minisig",
-            "arke-0.3.0-linux-x86_64.tar.gz.minisig",
-            "arke-0.6.0-linux-x86_64.part",
-            "arke-0.3.0-linux-x86_64.part",
+            "kn-file-explorer-0.5.0-linux-x86_64.tar.gz",
+            "kn-file-explorer-0.5.0-linux-x86_64.tar.gz.minisig",
+            "kn-file-explorer-0.3.0-linux-x86_64.tar.gz.minisig",
+            "kn-file-explorer-0.6.0-linux-x86_64.part",
+            "kn-file-explorer-0.3.0-linux-x86_64.part",
         ] {
             std::fs::write(dir.join(name), b"x").unwrap();
         }
         assert_eq!(
             keep_pending(&dir, &v("0.4.0"), linux),
-            Some(dir.join("arke-0.5.0-linux-x86_64.tar.gz"))
+            Some(dir.join("kn-file-explorer-0.5.0-linux-x86_64.tar.gz"))
         );
         let mut left: Vec<String> = std::fs::read_dir(&dir)
             .unwrap()
@@ -2768,9 +2768,9 @@ mod tests {
         assert_eq!(
             left,
             [
-                "arke-0.5.0-linux-x86_64.tar.gz",
-                "arke-0.5.0-linux-x86_64.tar.gz.minisig",
-                "arke-0.6.0-linux-x86_64.part"
+                "kn-file-explorer-0.5.0-linux-x86_64.tar.gz",
+                "kn-file-explorer-0.5.0-linux-x86_64.tar.gz.minisig",
+                "kn-file-explorer-0.6.0-linux-x86_64.part"
             ]
         );
     }
@@ -2780,8 +2780,8 @@ mod tests {
     fn swaps_the_exe_keeping_the_old_one() {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
-        let exe = dir.join("arke.exe");
-        let new = dir.join("arke-0.5.0.exe");
+        let exe = dir.join("kn-file-explorer.exe");
+        let new = dir.join("kn-file-explorer-0.5.0.exe");
         std::fs::write(&exe, b"old").unwrap();
         std::fs::write(&new, b"new").unwrap();
         swap_in(&new, &exe).unwrap();
@@ -2832,14 +2832,14 @@ mod tests {
     }
 
     /// A folder with the program `arke.exe` holding `program` (none for `None`), what is set aside
-    /// as `arke.exe.old` (none for `None`), and the download `arke-0.6.0.exe`.
+    /// as `arke.exe.old` (none for `None`), and the download `kn-file-explorer-0.6.0.exe`.
     fn update_folder(
         program: Option<&[u8]>,
         set_aside: Option<&[u8]>,
     ) -> (tempfile::TempDir, PathBuf, PathBuf) {
         let tmp_dir = tempfile::tempdir().unwrap();
-        let exe = tmp_dir.path().join("arke.exe");
-        let new = tmp_dir.path().join("arke-0.6.0.exe");
+        let exe = tmp_dir.path().join("kn-file-explorer.exe");
+        let new = tmp_dir.path().join("kn-file-explorer-0.6.0.exe");
         if let Some(program) = program {
             std::fs::write(&exe, program).unwrap();
         }
@@ -2878,13 +2878,13 @@ mod tests {
 
         // The new one can't be moved in: the one set aside is renamed back.
         let (dir, exe, new) = update_folder(Some(b"old"), None);
-        assert!(swap_in_with(&Failing::renames("arke.exe", 1), &new, &exe).is_err());
+        assert!(swap_in_with(&Failing::renames("kn-file-explorer.exe", 1), &new, &exe).is_err());
         assert_eq!(std::fs::read(&exe).unwrap(), b"old");
         assert!(!dir.path().join("arke.exe.new").exists());
 
         // Nor can the one set aside be renamed back (a security program reads it): it is copied.
         let (_dir, exe, new) = update_folder(Some(b"old"), None);
-        assert!(swap_in_with(&Failing::renames("arke.exe", 2), &new, &exe).is_err());
+        assert!(swap_in_with(&Failing::renames("kn-file-explorer.exe", 2), &new, &exe).is_err());
         assert_eq!(std::fs::read(&exe).unwrap(), b"old");
     }
 
@@ -2899,13 +2899,13 @@ mod tests {
         assert_eq!(std::fs::read(old_path(&exe)).unwrap(), b"running");
 
         let (_dir, exe, new) = update_folder(None, Some(b"running"));
-        assert!(swap_in_with(&Failing::renames("arke.exe", 1), &new, &exe).is_err());
+        assert!(swap_in_with(&Failing::renames("kn-file-explorer.exe", 1), &new, &exe).is_err());
         assert_eq!(std::fs::read(&exe).unwrap(), b"running");
 
         // Nothing to bring back: an error, and nothing else is touched (this isn't the running
         // program, so the folder handler is left alone).
         let (dir, exe, new) = update_folder(None, None);
-        assert!(swap_in_with(&Failing::renames("arke.exe", 3), &new, &exe).is_err());
+        assert!(swap_in_with(&Failing::renames("kn-file-explorer.exe", 3), &new, &exe).is_err());
         assert!(!exe.exists());
         assert!(!dir.path().join("arke.exe.new").exists());
         assert!(new.exists(), "the download stays for another try");
@@ -2922,12 +2922,12 @@ mod tests {
         assert!(!old_path(&exe).exists());
 
         let (_dir, exe, _new) = update_folder(None, Some(b"old"));
-        roll_back_with(&Failing::renames("arke.exe", 2), &exe).unwrap();
+        roll_back_with(&Failing::renames("kn-file-explorer.exe", 2), &exe).unwrap();
         assert_eq!(std::fs::read(&exe).unwrap(), b"old");
 
         // The new program is there but can't be replaced (still held): it stays, never none.
         let (_dir, exe, _new) = update_folder(Some(b"new"), Some(b"old"));
-        assert!(roll_back_with(&Failing::renames("arke.exe", 1), &exe).is_err());
+        assert!(roll_back_with(&Failing::renames("kn-file-explorer.exe", 1), &exe).is_err());
         assert_eq!(std::fs::read(&exe).unwrap(), b"new");
     }
 
@@ -2938,8 +2938,8 @@ mod tests {
     fn an_old_exe_still_running_doesnt_stop_the_next_update() {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
-        let exe = dir.join("arke.exe");
-        let new = dir.join("arke-0.6.0.exe");
+        let exe = dir.join("kn-file-explorer.exe");
+        let new = dir.join("kn-file-explorer-0.6.0.exe");
         std::fs::write(&exe, b"0.5.0").unwrap();
         std::fs::write(&new, b"0.6.0").unwrap();
         // A program that runs for a while on its own, as arke.exe.old.
@@ -2992,7 +2992,7 @@ mod tests {
         };
         let gone = |file: &Path| !file.exists() && !signature_path(file).exists();
 
-        let good = signed("arke-0.9.0.exe", b"new arke", ("arke-0.9.0.exe", "0.9.0"));
+        let good = signed("kn-file-explorer-0.9.0.exe", b"new arke", ("kn-file-explorer-0.9.0.exe", "0.9.0"));
         let held = check_download_with(&good, ".exe", &verify).unwrap();
         #[cfg(windows)]
         {
@@ -3004,20 +3004,20 @@ mod tests {
         assert_eq!(std::fs::read(&good).unwrap(), b"new arke");
         drop(held);
         let setup = signed(
-            "arke-0.9.0-setup.exe",
+            "kn-file-explorer-0.9.0-setup.exe",
             b"installer",
-            ("arke-0.9.0-setup.exe", "0.9.0"),
+            ("kn-file-explorer-0.9.0-setup.exe", "0.9.0"),
         );
         assert!(check_download_with(&setup, "-setup.exe", &verify).is_ok());
         let tarball = signed(
-            "arke-0.9.0-linux-x86_64.tar.gz",
+            "kn-file-explorer-0.9.0-linux-x86_64.tar.gz",
             b"tarball",
-            ("arke-0.9.0-linux-x86_64.tar.gz", "0.9.0"),
+            ("kn-file-explorer-0.9.0-linux-x86_64.tar.gz", "0.9.0"),
         );
         assert!(check_download_with(&tarball, "-linux-x86_64.tar.gz", &verify).is_ok());
 
         // Without its signature.
-        let bare = dir.join("arke-1.0.0.exe");
+        let bare = dir.join("kn-file-explorer-1.0.0.exe");
         std::fs::write(&bare, b"x").unwrap();
         assert!(matches!(
             check_download_with(&bare, ".exe", &verify),
@@ -3029,14 +3029,14 @@ mod tests {
         assert!(check_download_with(&good, ".exe", &verify).is_err());
         assert!(gone(&good));
         // Signed, but for another version than its name says.
-        let renamed = signed("arke-2.0.0.exe", b"new arke", ("arke-0.9.0.exe", "0.9.0"));
+        let renamed = signed("kn-file-explorer-2.0.0.exe", b"new arke", ("kn-file-explorer-0.9.0.exe", "0.9.0"));
         assert!(check_download_with(&renamed, ".exe", &verify).is_err());
         assert!(gone(&renamed));
         // Not a download of this copy's kind.
         let other = signed(
-            "arke-0.9.0-arm64.exe",
+            "kn-file-explorer-0.9.0-arm64.exe",
             b"arm",
-            ("arke-0.9.0-arm64.exe", "0.9.0"),
+            ("kn-file-explorer-0.9.0-arm64.exe", "0.9.0"),
         );
         assert!(check_download_with(&other, ".exe", &verify).is_err());
     }
@@ -3045,7 +3045,7 @@ mod tests {
     fn tells_installed_copies_by_the_uninstaller_next_to_them() {
         let tmp_dir = tempfile::tempdir().unwrap();
         let dir = tmp_dir.path().to_path_buf();
-        let exe = dir.join("arke.exe");
+        let exe = dir.join("kn-file-explorer.exe");
         std::fs::write(&exe, b"").unwrap();
         assert!(!setup_install_at(&exe));
         std::fs::write(dir.join(SETUP_UNINSTALLER), b"").unwrap();

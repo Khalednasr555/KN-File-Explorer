@@ -234,20 +234,20 @@ fn connect(custom: Option<&str>) -> Result<OwnedHandle, ConnectError> {
                     if let Err(err) = unsafe { StartServiceW(*service.0, None) }
                         && err.code() != ERROR_SERVICE_ALREADY_RUNNING.to_hresult()
                     {
-                        log::warn!("could not start the Arke index service: {err}");
+                        log::warn!("could not start the KN File Explorer index service: {err}");
                         return Err(ConnectError::Failed);
                     }
                 }
                 std::thread::sleep(Duration::from_millis(100));
             }
             Err(err) => {
-                log::warn!("could not connect to the Arke index service: {err}");
+                log::warn!("could not connect to the KN File Explorer index service: {err}");
                 return Err(ConnectError::Failed);
             }
         }
         if started.elapsed() > CONNECT_TIMEOUT {
             log::warn!(
-                "Arke index service: gave up after {} s waiting for {waiting}",
+                "KN File Explorer index service: gave up after {} s waiting for {waiting}",
                 CONNECT_TIMEOUT.as_secs()
             );
             return Err(ConnectError::Failed);
@@ -259,7 +259,7 @@ fn connect(custom: Option<&str>) -> Result<OwnedHandle, ConnectError> {
         // SAFETY: pipe is a valid pipe handle; server is a valid out pointer.
         let ok = unsafe { GetNamedPipeServerProcessId(pipe.0, &raw mut server) }.is_ok();
         if !ok || service_pid(service) != Some(server) {
-            log::warn!("Arke index service pipe was not created by the service; not using it");
+            log::warn!("KN File Explorer index service pipe was not created by the service; not using it");
             return Err(ConnectError::Failed);
         }
     }
@@ -321,14 +321,14 @@ fn session(custom: Option<&str>) -> Option<(OwnedHandle, Agreed)> {
         Err(err) if !legacy => {
             log::debug!("index service: no answer to the newer Hello ({err}), asking in version 1");
             let session = hello_on(connect(custom).ok()?, true)
-                .inspect_err(|err| log::warn!("Arke index service didn't answer: {err}"))
+                .inspect_err(|err| log::warn!("KN File Explorer index service didn't answer: {err}"))
                 .ok()?;
-            log::info!("Arke index service speaks version 1 only: {err}");
+            log::info!("KN File Explorer index service speaks version 1 only: {err}");
             LEGACY_SERVICE.store(true, Ordering::Relaxed);
             Some(session)
         }
         Err(err) => {
-            log::warn!("Arke index service didn't answer: {err}");
+            log::warn!("KN File Explorer index service didn't answer: {err}");
             None
         }
     }
@@ -473,7 +473,7 @@ impl Journal for ServiceJournal {
             send(&pipe, &Request::List { root, background }).ok()?;
             Some(pipe)
         })?
-        .ok_or_else(|| io::Error::other("Arke index service unavailable"))?;
+        .ok_or_else(|| io::Error::other("KN File Explorer index service unavailable"))?;
         // Receive on another thread so a stuck service times out here (falling back to a walk)
         // instead of stalling the index build.
         let pipe = Arc::new(pipe);
@@ -553,7 +553,7 @@ impl Journal for ServiceJournal {
             send(&pipe, &Request::Follow { root, from }).ok()?;
             Some(pipe)
         })
-        .ok_or_else(|| io::Error::other("Arke index service unavailable"))?;
+        .ok_or_else(|| io::Error::other("KN File Explorer index service unavailable"))?;
         let follow = Arc::new(Follow {
             pipe,
             stopped: AtomicBool::new(false),

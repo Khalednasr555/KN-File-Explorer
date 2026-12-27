@@ -172,7 +172,7 @@ fn about_header() -> AnyElement {
                     div()
                         .text_size(theme::fs_20())
                         .font_weight(theme::FW_STRONG)
-                        .child(readable("Arke")),
+                        .child(readable(crate::build_info::APP_NAME)),
                 )
                 .child(
                     div()
@@ -225,7 +225,25 @@ fn about_legal() -> AnyElement {
         .text_color(theme::text_muted())
         .child(
             div()
+                .debug_selector(|| "about-developer".to_owned())
+                .w_full()
+                .child(readable(crate::build_info::DEVELOPER_CREDIT)),
+        )
+        .child(
+            div()
+                .debug_selector(|| "about-modified".to_owned())
+                .w_full()
+                .child(readable(crate::build_info::MODIFIED_NOTICE)),
+        )
+        .child(
+            div()
                 .debug_selector(|| "about-copyright".to_owned())
+                .w_full()
+                .child(readable(crate::build_info::KN_COPYRIGHT)),
+        )
+        .child(
+            div()
+                .debug_selector(|| "about-copyright-original".to_owned())
                 .w_full()
                 .child(readable(crate::build_info::COPYRIGHT)),
         )

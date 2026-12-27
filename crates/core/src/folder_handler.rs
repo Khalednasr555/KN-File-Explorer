@@ -58,7 +58,9 @@ const WIN_E_CLSID: &str = "{52205fd8-5dfb-447d-801a-d0b52f2e83e1}";
 /// The shell then calls the running Arke over COM, or COM starts `arke.exe -Embedding`, instead of
 /// the caller starting `arke.exe "%1"` itself, which some programs can't (they block every
 /// program they would start).
-pub const ARKE_CLSID: &str = "{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}";
+/// KN File Explorer's own class id (the original Arke uses a different one,
+/// so the two never share a registration).
+pub const ARKE_CLSID: &str = "{CD3DBB0A-7586-46A2-B4F3-5648259BA85F}";
 /// The verb of File Explorer's "Open in new window" (#1528). The shell tells Arke's COM class
 /// which verb it was made for by this name.
 pub const NEW_WINDOW_VERB: &str = "opennewwindow";
@@ -275,7 +277,10 @@ pub fn is_arke_exe(name: &str) -> bool {
     let stem = path
         .file_stem()
         .map_or_default(|s| s.to_string_lossy().to_ascii_lowercase());
-    exe && (stem == "arke" || (stem.starts_with("arke-") && stem != "arke-indexd"))
+    exe && (stem == "kn-file-explorer"
+        || (stem.starts_with("kn-file-explorer-") && stem != "kn-file-explorer-indexd")
+        || stem == "arke"
+        || (stem.starts_with("arke-") && stem != "arke-indexd"))
 }
 
 /// The exe path inside `"<exe>"<suffix>`.
@@ -968,7 +973,7 @@ pub fn describe(reg: &dyn Registry, exe: &Path) -> Vec<String> {
                 command.as_deref().and_then(registered_exe),
             ) {
                 (None, _) => "not set (File Explorer)".to_string(),
-                (_, Some(path)) if path == exe => "this Arke".to_string(),
+                (_, Some(path)) if path == exe => "this KN File Explorer".to_string(),
                 (_, Some(path)) => format!(
                     "another exe ({})",
                     path.file_name()
@@ -980,7 +985,7 @@ pub fn describe(reg: &dyn Registry, exe: &Path) -> Vec<String> {
                 None => "no DelegateExecute",
                 Some("") => "DelegateExecute empty",
                 Some(id) if id.eq_ignore_ascii_case(ARKE_CLSID) => {
-                    "DelegateExecute Arke's COM class"
+                    "DelegateExecute KN File Explorer's COM class"
                 }
                 Some(_) => "DelegateExecute set (the shell's own handler runs)",
             };
@@ -994,7 +999,7 @@ pub fn describe(reg: &dyn Registry, exe: &Path) -> Vec<String> {
             let who = match server.as_deref().and_then(|text| command_exe(text, "")) {
                 None if server.is_none() => "not registered".to_string(),
                 None => "another program".to_string(),
-                Some(path) if path == exe => "this Arke".to_string(),
+                Some(path) if path == exe => "this KN File Explorer".to_string(),
                 Some(path) => format!(
                     "another exe ({})",
                     path.file_name()
@@ -1056,7 +1061,7 @@ pub fn describe_open_commands(
                 None => "no DelegateExecute",
                 Some("") => "DelegateExecute empty",
                 Some(id) if id.eq_ignore_ascii_case(ARKE_CLSID) => {
-                    "DelegateExecute Arke's COM class"
+                    "DelegateExecute KN File Explorer's COM class"
                 }
                 Some(_) => "DelegateExecute set",
             };
@@ -1289,7 +1294,7 @@ mod tests {
     const WIN_E_CMD: &str = r"Software\Classes\CLSID\{52205fd8-5dfb-447d-801a-d0b52f2e83e1}\shell\opennewwindow\command";
     const STOCK_DELEGATE: &str = "{11dbb47c-a525-400b-9e80-a54615a090c0}";
     const COM_SERVER: &str =
-        r"Software\Classes\CLSID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}\LocalServer32";
+        r"Software\Classes\CLSID\{CD3DBB0A-7586-46A2-B4F3-5648259BA85F}\LocalServer32";
 
     fn exe() -> &'static Path {
         Path::new(EXE)
@@ -1299,7 +1304,7 @@ mod tests {
     /// and place written here is in it.
     #[test]
     fn the_installer_hands_back_every_verb() {
-        let script = include_str!("../../../installer/arke.iss");
+        let script = include_str!("../../../installer/kn-file-explorer.iss");
         let (_, hands_back) = script.split_once("procedure HandFoldersBack;").unwrap();
         let (hands_back, _) = hands_back.split_once("\nend;").unwrap();
         for (verb, _) in FOLDER_VERBS {
@@ -1344,11 +1349,11 @@ mod tests {
         assert_eq!(
             describe(&reg, exe()),
             [
-                "- folder open: this Arke, DelegateExecute empty",
+                "- folder open: this KN File Explorer, DelegateExecute empty",
                 "- folder explore: another exe (arke-0.2.0.exe), DelegateExecute set (the shell's own handler runs)",
-                "- folder opennewwindow: this Arke, DelegateExecute Arke's COM class",
+                "- folder opennewwindow: this KN File Explorer, DelegateExecute KN File Explorer's COM class",
                 "- Win+E: another program, DelegateExecute empty",
-                "- COM class: this Arke",
+                "- COM class: this KN File Explorer",
             ]
         );
     }
@@ -1674,6 +1679,12 @@ mod tests {
     #[test]
     fn release_file_names_count_as_arke() {
         for name in [
+            "kn-file-explorer.exe",
+            "KN-File-Explorer.exe",
+            "kn-file-explorer-0.15.1.exe",
+            "kn-file-explorer-0.15.1-arm64-setup.exe",
+            // The original Arke's names still count, so a registration it made
+            // is recognised (and can be handed back) rather than orphaned.
             "arke.exe",
             "Arke.exe",
             "arke-0.1.1.exe",
@@ -1684,6 +1695,7 @@ mod tests {
         }
         for name in [
             "fm.exe",
+            "kn-file-explorer-indexd.exe",
             "arke-indexd.exe",
             "arkeology.exe",
             "arke-0.1.1.txt",
@@ -2128,9 +2140,9 @@ mod tests {
         let lines = describe(&reg, exe());
         assert_eq!(
             lines[0],
-            "- folder open: this Arke, DelegateExecute Arke's COM class"
+            "- folder open: this KN File Explorer, DelegateExecute KN File Explorer's COM class"
         );
-        assert_eq!(lines[4], "- COM class: this Arke");
+        assert_eq!(lines[4], "- COM class: this KN File Explorer");
         reg.put(COM_SERVER, "", r#""D:\Old\arke.exe""#);
         assert_eq!(
             describe(&reg, exe())[4],

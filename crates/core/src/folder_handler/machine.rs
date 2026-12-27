@@ -11,7 +11,7 @@
 //! class under `HKLM\Software\Classes` reaches those callers too; its AppID's `RunAs` "Interactive
 //! User" makes COM start `arke.exe` as the signed-in user, never as administrator.
 //!
-//! The installer writes these values for an all-users install (`installer/arke.iss`), and they
+//! The installer writes these values for an all-users install (`installer/kn-file-explorer.iss`), and they
 //! are its own. For any other copy Arke writes the same values itself, from a short run of its
 //! exe with administrator approval, and marks them as its own ([`MARK_VALUE`]): turning the setting
 //! off then removes only what Arke wrote, never the installer's.
@@ -30,9 +30,9 @@ pub const RUN_AS: &str = "Interactive User";
 /// installer's).
 pub const MARK_VALUE: &str = "RegisteredBy";
 /// [`MARK_VALUE`]'s text.
-pub const MARK: &str = "Open folders in Arke";
+pub const MARK: &str = "Open folders in KN File Explorer";
 /// The class's name, as the installer writes it.
-const NAME: &str = "Arke";
+const NAME: &str = "KN File Explorer";
 
 /// `Software\Classes\CLSID\{class}`.
 fn class_key() -> String {
@@ -230,9 +230,9 @@ mod tests {
 
     const EXE: &str = r"C:\Users\me\Tools\Arke\arke.exe";
     const SERVER: &str =
-        r"Software\Classes\CLSID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}\LocalServer32";
-    const CLASS: &str = r"Software\Classes\CLSID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}";
-    const APP_ID: &str = r"Software\Classes\AppID\{8F3B6C21-4E7A-4D2B-9C5E-A1D04F7E3340}";
+        r"Software\Classes\CLSID\{CD3DBB0A-7586-46A2-B4F3-5648259BA85F}\LocalServer32";
+    const CLASS: &str = r"Software\Classes\CLSID\{CD3DBB0A-7586-46A2-B4F3-5648259BA85F}";
+    const APP_ID: &str = r"Software\Classes\AppID\{CD3DBB0A-7586-46A2-B4F3-5648259BA85F}";
 
     fn exe() -> &'static Path {
         Path::new(EXE)
@@ -247,9 +247,9 @@ mod tests {
         reg
     }
 
-    /// What `installer/arke.iss` writes for an all-users install at `exe`.
+    /// What `installer/kn-file-explorer.iss` writes for an all-users install at `exe`.
     fn installer(reg: &MemoryRegistry, exe: &str) {
-        reg.put(CLASS, "", "Arke");
+        reg.put(CLASS, "", "KN File Explorer");
         reg.put(CLASS, "AppID", ARKE_CLSID);
         reg.put(SERVER, "", &format!("\"{exe}\""));
         reg.put(APP_ID, "RunAs", RUN_AS);

@@ -371,7 +371,7 @@ struct Report {
 }
 
 fn header(version: &str) -> String {
-    format!("Arke {version} index benchmark\n")
+    format!("KN File Explorer {version} index benchmark\n")
 }
 
 impl Report {

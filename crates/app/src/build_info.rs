@@ -10,8 +10,21 @@ pub(crate) const VERSION: &str = env!("ARKE_VERSION");
 pub(crate) const COMMIT: &str = env!("ARKE_COMMIT");
 /// GitHub repo with releases (`owner/name`); empty disables update checks
 pub(crate) const RELEASES_REPO: &str = env!("ARKE_RELEASES_REPO");
-/// Where Arke's source code is published (Settings › About › Source code).
-pub(crate) const SOURCE_URL: &str = "https://github.com/Koimsurai/Arke";
+/// Where KN File Explorer's source code is published (Settings › About › Source code).
+/// Khaled Nasr's repository for KN File Explorer; AGPL-3.0 requires the
+/// corresponding source of the modified version to be available there.
+pub(crate) const SOURCE_URL: &str = "https://github.com/Khalednasr555/KN-File-Explorer";
+/// The app's name, shown in the About header.
+pub(crate) const APP_NAME: &str = "KN File Explorer";
+/// Who develops this modified version, shown in Settings › About.
+pub(crate) const DEVELOPER_CREDIT: &str = "Developed by Khaled Nasr";
+/// Copyright for the modifications in this version (NOTICE, section 7(b) allows
+/// adding one's own notice for one's changes).
+pub(crate) const KN_COPYRIGHT: &str = "Copyright (C) 2026 Khaled Nasr (modifications)";
+/// Origin of this version (NOTICE, sections 7(c) and 7(e), and AGPL section 5):
+/// shown in Settings › About so it is never mistaken for the original.
+pub(crate) const MODIFIED_NOTICE: &str =
+    "KN File Explorer is a modified version of Arke, changed on 2026-12-27.";
 /// Whose Arke is, in Settings › About; the same words in every language (NOTICE, section 7(b)).
 pub(crate) const COPYRIGHT: &str = "Copyright (C) 2026 Koimsurai";
 /// Arke's own notice and license, first in Settings › About › Licenses.
@@ -100,7 +113,11 @@ mod license_tests {
     fn arkes_own_notice_and_license_come_first() {
         let text = super::licenses_text();
         let at = |what: &str| text.find(what).unwrap_or_else(|| panic!("no {what:?}"));
-        assert!(text.starts_with("Arke\n"));
+        assert!(text.starts_with("KN File Explorer\n"));
+        assert!(text.contains("Developed by Khaled Nasr"));
+        assert!(text.contains("modified version of Arke"));
+        assert!(text.contains("changed on 2026-12-27"));
+        assert!(at(super::KN_COPYRIGHT) < at(super::COPYRIGHT));
         assert!(at(super::COPYRIGHT) < at("GNU AFFERO GENERAL PUBLIC LICENSE"));
         assert!(at("Additional terms under section 7") < at("GNU AFFERO GENERAL PUBLIC LICENSE"));
         assert!(at("GNU AFFERO GENERAL PUBLIC LICENSE") < at("# Third-party notices"));

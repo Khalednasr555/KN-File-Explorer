@@ -278,41 +278,41 @@ ctx.split_off:
   sk: Späť na jeden panel
   cs: Zpět na jeden panel
 menu.set_background:
-  en: Set as Arke background
-  zh-TW: "設為 Arke 背景"
-  zh-CN: 设为 Arke 背景
-  de: Als Arke-Hintergrund festlegen
-  es: Establecer como fondo de Arke
-  pt-BR: Definir como plano de fundo do Arke
-  ja: Arke の背景に設定
-  ru: "Сделать фоном Arke"
-  fr: "Définir comme arrière-plan d'Arke"
-  ko: "Arke 배경으로 설정"
-  th: "ตั้งเป็นพื้นหลังของ Arke"
-  vi: Đặt làm nền của Arke
-  it: Imposta come sfondo di Arke
-  pl: Ustaw jako tło Arke
-  uk: Зробити фоном Arke
-  sk: Nastaviť ako pozadie Arke
-  cs: Nastavit jako pozadí Arke
+  en: Set as KN File Explorer background
+  zh-TW: "設為 KN File Explorer 背景"
+  zh-CN: 设为 KN File Explorer 背景
+  de: Als KN File Explorer-Hintergrund festlegen
+  es: Establecer como fondo de KN File Explorer
+  pt-BR: Definir como plano de fundo do KN File Explorer
+  ja: KN File Explorer の背景に設定
+  ru: "Сделать фоном KN File Explorer"
+  fr: "Définir comme arrière-plan de KN File Explorer"
+  ko: "KN File Explorer 배경으로 설정"
+  th: "ตั้งเป็นพื้นหลังของ KN File Explorer"
+  vi: Đặt làm nền của KN File Explorer
+  it: Imposta come sfondo di KN File Explorer
+  pl: Ustaw jako tło KN File Explorer
+  uk: Зробити фоном KN File Explorer
+  sk: Nastaviť ako pozadie KN File Explorer
+  cs: Nastavit jako pozadí KN File Explorer
 menu.import_settings:
-  en: Import as Arke settings
-  zh-TW: 匯入 Arke 設定
-  zh-CN: 导入 Arke 设置
-  de: Als Arke-Einstellungen importieren
-  es: Importar como configuración de Arke
-  pt-BR: Importar como configurações do Arke
-  ja: Arke の設定としてインポート
-  ru: "Импортировать как параметры Arke"
-  fr: "Importer comme paramètres d'Arke"
-  ko: "Arke 설정으로 가져오기"
-  th: "นำเข้าเป็นการตั้งค่าของ Arke"
-  vi: Nhập làm cài đặt Arke
-  it: Importa come impostazioni di Arke
-  pl: Importuj jako ustawienia Arke
-  uk: Імпортувати як налаштування Arke
-  sk: Importovať ako nastavenia Arke
-  cs: Importovat jako nastavení Arke
+  en: Import as KN File Explorer settings
+  zh-TW: 匯入 KN File Explorer 設定
+  zh-CN: 导入 KN File Explorer 设置
+  de: Als KN File Explorer-Einstellungen importieren
+  es: Importar como configuración de KN File Explorer
+  pt-BR: Importar como configurações do KN File Explorer
+  ja: KN File Explorer の設定としてインポート
+  ru: "Импортировать как параметры KN File Explorer"
+  fr: "Importer comme paramètres de KN File Explorer"
+  ko: "KN File Explorer 설정으로 가져오기"
+  th: "นำเข้าเป็นการตั้งค่าของ KN File Explorer"
+  vi: Nhập làm cài đặt KN File Explorer
+  it: Importa come impostazioni di KN File Explorer
+  pl: Importuj jako ustawienia KN File Explorer
+  uk: Імпортувати як налаштування KN File Explorer
+  sk: Importovať ako nastavenia KN File Explorer
+  cs: Importovat jako nastavení KN File Explorer
 openwith.title:
   en: Open with
   zh-TW: 「以…開啟」的程式
@@ -2370,59 +2370,59 @@ tray.open:
   sk: Nové okno
   cs: Nové okno
 tray.takeover:
-  en: Open folders in Arke
-  zh-TW: 用 Arke 開啟資料夾
-  zh-CN: 用 Arke 打开文件夹
-  de: Ordner in Arke öffnen
-  es: Abrir carpetas en Arke
-  pt-BR: Abrir pastas no Arke
-  ja: フォルダーを Arke で開く
-  ru: "Открывать папки в Arke"
-  fr: "Ouvrir les dossiers dans Arke"
-  ko: "Arke에서 폴더 열기"
-  th: "เปิดโฟลเดอร์ใน Arke"
-  vi: Mở thư mục bằng Arke
-  it: Apri le cartelle in Arke
-  pl: Otwieraj foldery w Arke
-  uk: Відкривати папки в Arke
-  sk: Otvárať priečinky v Arke
-  cs: Otevírat složky v Arke
+  en: Open folders in KN File Explorer
+  zh-TW: 用 KN File Explorer 開啟資料夾
+  zh-CN: 用 KN File Explorer 打开文件夹
+  de: Ordner in KN File Explorer öffnen
+  es: Abrir carpetas en KN File Explorer
+  pt-BR: Abrir pastas no KN File Explorer
+  ja: フォルダーを KN File Explorer で開く
+  ru: "Открывать папки в KN File Explorer"
+  fr: "Ouvrir les dossiers dans KN File Explorer"
+  ko: "KN File Explorer에서 폴더 열기"
+  th: "เปิดโฟลเดอร์ใน KN File Explorer"
+  vi: Mở thư mục bằng KN File Explorer
+  it: Apri le cartelle in KN File Explorer
+  pl: Otwieraj foldery w KN File Explorer
+  uk: Відкривати папки в KN File Explorer
+  sk: Otvárať priečinky v KN File Explorer
+  cs: Otevírat složky v KN File Explorer
 tray.quit:
-  en: Quit Arke
-  zh-TW: 結束 Arke
-  zh-CN: 退出 Arke
-  de: Arke beenden
-  es: Salir de Arke
-  pt-BR: Sair do Arke
-  ja: Arke を終了
-  ru: "Выйти из Arke"
-  fr: "Quitter Arke"
-  ko: "Arke 종료"
-  th: "ออกจาก Arke"
-  vi: Thoát Arke
-  it: Esci da Arke
-  pl: Zakończ Arke
-  uk: Вийти з Arke
-  sk: Ukončiť Arke
-  cs: Ukončit Arke
+  en: Quit KN File Explorer
+  zh-TW: 結束 KN File Explorer
+  zh-CN: 退出 KN File Explorer
+  de: KN File Explorer beenden
+  es: Salir de KN File Explorer
+  pt-BR: Sair do KN File Explorer
+  ja: KN File Explorer を終了
+  ru: "Выйти из KN File Explorer"
+  fr: "Quitter KN File Explorer"
+  ko: "KN File Explorer 종료"
+  th: "ออกจาก KN File Explorer"
+  vi: Thoát KN File Explorer
+  it: Esci da KN File Explorer
+  pl: Zakończ KN File Explorer
+  uk: Вийти з KN File Explorer
+  sk: Ukončiť KN File Explorer
+  cs: Ukončit KN File Explorer
 tray.update:
-  en: "Update to Arke %{version}"
-  zh-TW: "更新到 Arke %{version}"
-  zh-CN: "更新到 Arke %{version}"
-  de: Auf Arke %{version} aktualisieren
-  es: Actualizar a Arke %{version}
-  pt-BR: Atualizar para o Arke %{version}
-  ja: Arke %{version} に更新
-  ru: "Обновить до Arke %{version}"
-  fr: "Mettre à jour vers Arke %{version}"
-  ko: "Arke %{version}(으)로 업데이트"
-  th: "อัปเดตเป็น Arke %{version}"
-  vi: Cập nhật lên Arke %{version}
-  it: Aggiorna ad Arke %{version}
-  pl: Zaktualizuj do Arke %{version}
-  uk: Оновити до Arke %{version}
-  sk: Aktualizovať na Arke %{version}
-  cs: Aktualizovat na Arke %{version}
+  en: "Update to KN File Explorer %{version}"
+  zh-TW: "更新到 KN File Explorer %{version}"
+  zh-CN: "更新到 KN File Explorer %{version}"
+  de: Auf KN File Explorer %{version} aktualisieren
+  es: Actualizar a KN File Explorer %{version}
+  pt-BR: Atualizar para o KN File Explorer %{version}
+  ja: KN File Explorer %{version} に更新
+  ru: "Обновить до KN File Explorer %{version}"
+  fr: "Mettre à jour vers KN File Explorer %{version}"
+  ko: "KN File Explorer %{version}(으)로 업데이트"
+  th: "อัปเดตเป็น KN File Explorer %{version}"
+  vi: Cập nhật lên KN File Explorer %{version}
+  it: Aggiorna ad KN File Explorer %{version}
+  pl: Zaktualizuj do KN File Explorer %{version}
+  uk: Оновити до KN File Explorer %{version}
+  sk: Aktualizovať na KN File Explorer %{version}
+  cs: Aktualizovat na KN File Explorer %{version}
 menu.host_blocked:
   en: "The Windows menu was blocked (usually by antivirus)"
   zh-TW: "Windows 選單遭到封鎖（通常是防毒軟體）"
@@ -3347,7 +3347,7 @@ menu.add_to_shelf:
   uk: Додати на полицю
   sk: Pridať na odkladaciu políciu
   cs: Přidat do odkládací police
-# ─── Access keys of Arke's own context menus: the letter only, in every language. The key is the
+# ─── Access keys of KN File Explorer's own context menus: the letter only, in every language. The key is the
 # first such letter in the matching menu.* label (the key names are in the access_tests of
 # explorer/menu/access.rs); Chinese and Japanese write it after the text, as "(C)". "-" is no key.
 # Within one menu level every letter must differ (a unit test checks it for each language).

@@ -14,13 +14,14 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Arke contributors"
-      VALUE "FileDescription", "Arke"
+      VALUE "CompanyName", "Khaled Nasr"
+      VALUE "FileDescription", "KN File Explorer"
       VALUE "FileVersion", "@VERSION@"
-      VALUE "InternalName", "arke"
-      VALUE "OriginalFilename", "arke.exe"
-      VALUE "ProductName", "Arke"
+      VALUE "InternalName", "kn-file-explorer"
+      VALUE "OriginalFilename", "kn-file-explorer.exe"
+      VALUE "ProductName", "KN File Explorer"
       VALUE "ProductVersion", "@VERSION@"
+      VALUE "LegalCopyright", "Copyright (C) 2026 Khaled Nasr (modifications); based on Arke, Copyright (C) 2026 Koimsurai"
     END
   END
   BLOCK "VarFileInfo"

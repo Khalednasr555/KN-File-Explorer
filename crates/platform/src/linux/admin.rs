@@ -78,7 +78,7 @@ pub fn refuses_new(folder: &Path) -> Option<io::Error> {
 /// The argument that starts Arke's program as the helper (and as nothing else, under `pkexec`).
 pub const HELPER_ARG: &str = "--admin-helper";
 /// The polkit action the packages install for the helper ([`policy`]).
-pub const ACTION_ID: &str = "io.github.koimsurai.Arke.file-operations";
+pub const ACTION_ID: &str = "io.github.khalednasr.KNFileExplorer.file-operations";
 /// Where the packages put the program, which the polkit action names.
 pub const PACKAGED_PROGRAM: &str = "/usr/bin/arke";
 

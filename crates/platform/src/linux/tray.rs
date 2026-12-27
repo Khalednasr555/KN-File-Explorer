@@ -228,7 +228,7 @@ impl ksni::Tray for Item {
     }
 
     fn title(&self) -> String {
-        "Arke".to_owned()
+        "KN File Explorer".to_owned()
     }
 
     /// Arke's icon name only when the icon theme has it: GNOME's AppIndicator extension shows a
@@ -248,7 +248,7 @@ impl ksni::Tray for Item {
 
     fn tool_tip(&self) -> ksni::ToolTip {
         ksni::ToolTip {
-            title: "Arke".to_owned(),
+            title: "KN File Explorer".to_owned(),
             ..Default::default()
         }
     }
@@ -331,7 +331,7 @@ mod tests {
     fn labels(update: Option<&str>) -> Labels {
         Labels {
             open: "Open".to_owned(),
-            takeover: "Open folders in Arke".to_owned(),
+            takeover: "Open folders in KN File Explorer".to_owned(),
             quit: "Quit".to_owned(),
             update: update.map(|v| format!("Update {v}")),
         }
@@ -393,10 +393,10 @@ mod tests {
         let (item, _) = item(false, None);
         assert_eq!(
             rows(&item),
-            ["Open", "[ ] Open folders in Arke", "---", "Quit"]
+            ["Open", "[ ] Open folders in KN File Explorer", "---", "Quit"]
         );
         let (item, _) = item_checked();
-        assert_eq!(rows(&item)[1], "[x] Open folders in Arke");
+        assert_eq!(rows(&item)[1], "[x] Open folders in KN File Explorer");
     }
 
     fn item_checked() -> (Item, flume::Receiver<TrayCommand>) {
@@ -411,7 +411,7 @@ mod tests {
             [
                 "Open",
                 "Update 1.2.3",
-                "[ ] Open folders in Arke",
+                "[ ] Open folders in KN File Explorer",
                 "---",
                 "Quit"
             ]

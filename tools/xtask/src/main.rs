@@ -58,7 +58,7 @@
 //!
 //! Both architectures are built unless `--arch` picks one: `arke-<version>.exe` (x64) and
 //! `arke-<version>-arm64.exe`, and with Inno Setup 6.7.4+ installed (or `ISCC` pointing at
-//! `ISCC.exe`) their installers `arke-<version>[-arm64]-setup.exe` (`installer/arke.iss`).
+//! `ISCC.exe`) their installers `arke-<version>[-arm64]-setup.exe` (`installer/kn-file-explorer.iss`).
 //! `ARKE_REQUIRE_SETUP` makes a missing Inno Setup an error, as the release workflow wants. ARM64 needs the MSVC ARM64 build tools (Visual Studio component
 //! "MSVC ARM64/ARM64EC build tools") and `rustup target add aarch64-pc-windows-msvc`.
 //!
@@ -940,7 +940,7 @@ const LINUX_FILES: [&str; 4] = [".tar.gz", ".deb", ".rpm", ".pkg.tar.zst"];
 fn linux_names(version: &str, arch: Arch) -> Vec<String> {
     LINUX_FILES
         .iter()
-        .map(|ext| format!("arke-{version}{}{ext}", arch.suffix))
+        .map(|ext| format!("kn-file-explorer-{version}{}{ext}", arch.suffix))
         .collect()
 }
 
@@ -993,24 +993,24 @@ fn package_linux(version: &str, arch: Arch, program: &Path, dist: &Path) -> Resu
 
 /// Release asset name of the exe for `arch`.
 fn exe_name(version: &str, arch: Arch) -> String {
-    format!("arke-{version}{}.exe", arch.suffix)
+    format!("kn-file-explorer-{version}{}.exe", arch.suffix)
 }
 
 /// Release asset name of the symbols (PDB) of the exe for `arch`: the function names that turn a
 /// crash log's `arke.exe+0x…` offsets into code (#1356). Public symbols only (`strip =
 /// "debuginfo"`): names, no source lines.
 fn pdb_name(version: &str, arch: Arch) -> String {
-    format!("arke-{version}{}.pdb", arch.suffix)
+    format!("kn-file-explorer-{version}{}.pdb", arch.suffix)
 }
 
 /// Release asset name of the installer for `arch`.
 fn setup_name(version: &str, arch: Arch) -> String {
-    format!("arke-{version}{}-setup.exe", arch.suffix)
+    format!("kn-file-explorer-{version}{}-setup.exe", arch.suffix)
 }
 
 /// The exes and installers of a stable release by the name without a version that the README's
 /// `https://github.com/<repo>/releases/latest/download/<name>` links use: (name with the version,
-/// name without it), `arke-0.12.0-setup.exe` and `arke-setup.exe`, `arke-0.12.0-arm64.exe` and
+/// name without it), `kn-file-explorer-0.12.0-setup.exe` and `arke-setup.exe`, `kn-file-explorer-0.12.0-arm64.exe` and
 /// `arke-arm64.exe`. GitHub's `latest` link needs one name that stays the same from release to
 /// release. The Linux tarballs too (`arke-linux-x86_64.tar.gz`), for install.sh.
 fn latest_names(version: &str) -> Vec<(String, String)> {
@@ -1018,15 +1018,15 @@ fn latest_names(version: &str) -> Vec<(String, String)> {
         [
             (
                 setup_name(version, *arch),
-                format!("arke{}-setup.exe", arch.suffix),
+                format!("kn-file-explorer{}-setup.exe", arch.suffix),
             ),
-            (exe_name(version, *arch), format!("arke{}.exe", arch.suffix)),
+            (exe_name(version, *arch), format!("kn-file-explorer{}.exe", arch.suffix)),
         ]
     });
     let linux = LINUX_ARCHES.iter().map(|arch| {
         (
             linux_names(version, *arch).swap_remove(0),
-            format!("arke{}.tar.gz", arch.suffix),
+            format!("kn-file-explorer{}.tar.gz", arch.suffix),
         )
     });
     windows.chain(linux).collect()
@@ -1263,9 +1263,9 @@ fn arke_keys() -> Result<Vec<minisign::PublicKey>> {
 /// another language (Arke shows the new version's part of it before updating).
 fn notes_asset(version: &str, lang: &str) -> String {
     if lang == "en" {
-        format!("arke-{version}-notes.md")
+        format!("kn-file-explorer-{version}-notes.md")
     } else {
-        format!("arke-{version}-changelog.{lang}.md")
+        format!("kn-file-explorer-{version}-changelog.{lang}.md")
     }
 }
 
@@ -1277,7 +1277,7 @@ fn build_setup(iscc: &Path, version: &str, arch: Arch, exe: &Path, dist: &Path) 
         .arg(format!("/DArch={}", arch.name))
         .arg(format!("/DSourceExe={}", exe.display()))
         .arg(format!("/O{}", dist.display()))
-        .arg(root().join("installer").join("arke.iss"))
+        .arg(root().join("installer").join("kn-file-explorer.iss"))
         .status()
         .with_context(|| format!("running {}", iscc.display()))?;
     ensure!(status.success(), "Inno Setup failed");
@@ -1296,7 +1296,7 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
     cmd_licenses()?;
     let commit = git(&["rev-parse", "--short=8", "HEAD"]).unwrap_or_default();
     let repo = releases_repo();
-    println!("building Arke {version} ({channel})...");
+    println!("building KN File Explorer {version} ({channel})...");
     let linux = cfg!(target_os = "linux");
     let arches = if linux {
         vec![linux_arch(args)?]
@@ -1349,7 +1349,7 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
         }
         let file_name = exe_name(&version, arch);
         let exe = dist.join(&file_name);
-        let built = target_dir.join(arch.target).join(profile).join("arke.exe");
+        let built = target_dir.join(arch.target).join(profile).join("kn-file-explorer.exe");
         std::fs::copy(&built, &exe)
             .with_context(|| format!("copying {} to {}", built.display(), exe.display()))?;
         let (hash, len) = write_sha256(&exe)?;
@@ -1381,7 +1381,7 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
             None => println!("(Inno Setup not found: no installer)"),
         }
     }
-    let notes_path = dist.join(format!("arke-{version}.md"));
+    let notes_path = dist.join(format!("kn-file-explorer-{version}.md"));
     std::fs::write(&notes_path, release_notes(channel, &version))
         .with_context(|| format!("writing {}", notes_path.display()))?;
     std::fs::copy(root().join(LICENSES), dist.join(LICENSES))
@@ -1533,7 +1533,7 @@ fn cmd_publish(args: &[String]) -> Result<()> {
         cmd_build(args)?
     };
     // The notes written with the build, so a prebuilt dist/ publishes what it was built with.
-    let notes_path = root().join("dist").join(format!("arke-{version}.md"));
+    let notes_path = root().join("dist").join(format!("kn-file-explorer-{version}.md"));
     let notes = std::fs::read_to_string(&notes_path).unwrap_or_else(|_| {
         let notes = release_notes(&channel, &version);
         let _ = std::fs::write(&notes_path, &notes);
@@ -1631,7 +1631,7 @@ fn cmd_publish(args: &[String]) -> Result<()> {
             "releases",
             Some(&serde_json::json!({
                 "tag_name": tag,
-                "name": format!("Arke {version}"),
+                "name": format!("KN File Explorer {version}"),
                 "body": release_page(&repo, &version, &packaged, &notes),
                 "prerelease": channel != "stable",
                 "draft": true,
@@ -1746,7 +1746,7 @@ mod tests {
         let args = |a: &[&str]| a.iter().map(ToString::to_string).collect::<Vec<_>>();
         let all = arches(&args(&["nightly"])).unwrap();
         let names: Vec<String> = all.iter().map(|a| exe_name("0.3.0-rc.1", *a)).collect();
-        assert_eq!(names, ["arke-0.3.0-rc.1.exe", "arke-0.3.0-rc.1-arm64.exe"]);
+        assert_eq!(names, ["kn-file-explorer-0.3.0-rc.1.exe", "kn-file-explorer-0.3.0-rc.1-arm64.exe"]);
         let arm = arches(&args(&["stable", "--arch", "arm64"])).unwrap();
         let targets: Vec<&str> = arm.iter().map(|a| a.target).collect();
         assert_eq!(targets, ["aarch64-pc-windows-msvc"]);
@@ -1761,25 +1761,25 @@ mod tests {
             latest_names("0.12.0"),
             [
                 (
-                    "arke-0.12.0-setup.exe".to_owned(),
-                    "arke-setup.exe".to_owned()
+                    "kn-file-explorer-0.12.0-setup.exe".to_owned(),
+                    "kn-file-explorer-setup.exe".to_owned()
                 ),
-                ("arke-0.12.0.exe".to_owned(), "arke.exe".to_owned()),
+                ("kn-file-explorer-0.12.0.exe".to_owned(), "kn-file-explorer.exe".to_owned()),
                 (
-                    "arke-0.12.0-arm64-setup.exe".to_owned(),
-                    "arke-arm64-setup.exe".to_owned()
-                ),
-                (
-                    "arke-0.12.0-arm64.exe".to_owned(),
-                    "arke-arm64.exe".to_owned()
+                    "kn-file-explorer-0.12.0-arm64-setup.exe".to_owned(),
+                    "kn-file-explorer-arm64-setup.exe".to_owned()
                 ),
                 (
-                    "arke-0.12.0-linux-x86_64.tar.gz".to_owned(),
-                    "arke-linux-x86_64.tar.gz".to_owned()
+                    "kn-file-explorer-0.12.0-arm64.exe".to_owned(),
+                    "kn-file-explorer-arm64.exe".to_owned()
                 ),
                 (
-                    "arke-0.12.0-linux-aarch64.tar.gz".to_owned(),
-                    "arke-linux-aarch64.tar.gz".to_owned()
+                    "kn-file-explorer-0.12.0-linux-x86_64.tar.gz".to_owned(),
+                    "kn-file-explorer-linux-x86_64.tar.gz".to_owned()
+                ),
+                (
+                    "kn-file-explorer-0.12.0-linux-aarch64.tar.gz".to_owned(),
+                    "kn-file-explorer-linux-aarch64.tar.gz".to_owned()
                 ),
             ]
         );
@@ -1794,10 +1794,10 @@ mod tests {
         assert_eq!(
             linux_names("0.13.0-rc.1", arm),
             [
-                "arke-0.13.0-rc.1-linux-aarch64.tar.gz",
-                "arke-0.13.0-rc.1-linux-aarch64.deb",
-                "arke-0.13.0-rc.1-linux-aarch64.rpm",
-                "arke-0.13.0-rc.1-linux-aarch64.pkg.tar.zst",
+                "kn-file-explorer-0.13.0-rc.1-linux-aarch64.tar.gz",
+                "kn-file-explorer-0.13.0-rc.1-linux-aarch64.deb",
+                "kn-file-explorer-0.13.0-rc.1-linux-aarch64.rpm",
+                "kn-file-explorer-0.13.0-rc.1-linux-aarch64.pkg.tar.zst",
             ]
         );
         assert!(linux_arch(&args(&["stable", "--arch", "x64"])).is_err());
@@ -1828,10 +1828,10 @@ mod tests {
         assert_eq!(
             names,
             [
-                "arke-0.13.0-linux-x86_64.tar.gz",
-                "arke-0.13.0-linux-x86_64.deb",
-                "arke-0.13.0-linux-x86_64.rpm",
-                "arke-0.13.0-linux-x86_64.pkg.tar.zst",
+                "kn-file-explorer-0.13.0-linux-x86_64.tar.gz",
+                "kn-file-explorer-0.13.0-linux-x86_64.deb",
+                "kn-file-explorer-0.13.0-linux-x86_64.rpm",
+                "kn-file-explorer-0.13.0-linux-x86_64.pkg.tar.zst",
                 "install.sh",
             ]
         );
@@ -1910,34 +1910,34 @@ mod tests {
 
     #[test]
     fn the_release_page_opens_on_a_download_table() {
-        let table = download_table("Koimsurai/Arke", "0.12.0", false);
+        let table = download_table("Khalednasr555/KN-File-Explorer", "0.12.0", false);
         let lines: Vec<&str> = table.lines().collect();
         assert_eq!(lines.len(), 4);
         assert_eq!(lines[0], "| | x64 | ARM64 |");
-        let base = "https://github.com/Koimsurai/Arke/releases/download/v0.12.0";
+        let base = "https://github.com/Khalednasr555/KN-File-Explorer/releases/download/v0.12.0";
         assert_eq!(
             lines[2],
             format!(
-                "| **Installer** | [arke-0.12.0-setup.exe]({base}/arke-0.12.0-setup.exe) | \
-                 [arke-0.12.0-arm64-setup.exe]({base}/arke-0.12.0-arm64-setup.exe) |"
+                "| **Installer** | [kn-file-explorer-0.12.0-setup.exe]({base}/kn-file-explorer-0.12.0-setup.exe) | \
+                 [kn-file-explorer-0.12.0-arm64-setup.exe]({base}/kn-file-explorer-0.12.0-arm64-setup.exe) |"
             )
         );
-        assert!(lines[3].starts_with("| **Portable** | [arke-0.12.0.exe]("));
-        assert!(lines[3].contains("[arke-0.12.0-arm64.exe]("));
+        assert!(lines[3].starts_with("| **Portable** | [kn-file-explorer-0.12.0.exe]("));
+        assert!(lines[3].contains("[kn-file-explorer-0.12.0-arm64.exe]("));
         // A release with Linux files has a row for them.
-        let table = download_table("Koimsurai/Arke", "0.12.0", true);
+        let table = download_table("Khalednasr555/KN-File-Explorer", "0.12.0", true);
         let linux = table.lines().nth(4).unwrap();
         assert_eq!(
             linux,
             format!(
-                "| **Linux** | [tar.gz]({base}/arke-0.12.0-linux-x86_64.tar.gz) · \
-                 [.deb]({base}/arke-0.12.0-linux-x86_64.deb) · \
-                 [.rpm]({base}/arke-0.12.0-linux-x86_64.rpm) · \
-                 [Arch]({base}/arke-0.12.0-linux-x86_64.pkg.tar.zst) | \
-                 [tar.gz]({base}/arke-0.12.0-linux-aarch64.tar.gz) · \
-                 [.deb]({base}/arke-0.12.0-linux-aarch64.deb) · \
-                 [.rpm]({base}/arke-0.12.0-linux-aarch64.rpm) · \
-                 [Arch]({base}/arke-0.12.0-linux-aarch64.pkg.tar.zst) |"
+                "| **Linux** | [tar.gz]({base}/kn-file-explorer-0.12.0-linux-x86_64.tar.gz) · \
+                 [.deb]({base}/kn-file-explorer-0.12.0-linux-x86_64.deb) · \
+                 [.rpm]({base}/kn-file-explorer-0.12.0-linux-x86_64.rpm) · \
+                 [Arch]({base}/kn-file-explorer-0.12.0-linux-x86_64.pkg.tar.zst) | \
+                 [tar.gz]({base}/kn-file-explorer-0.12.0-linux-aarch64.tar.gz) · \
+                 [.deb]({base}/kn-file-explorer-0.12.0-linux-aarch64.deb) · \
+                 [.rpm]({base}/kn-file-explorer-0.12.0-linux-aarch64.rpm) · \
+                 [Arch]({base}/kn-file-explorer-0.12.0-linux-aarch64.pkg.tar.zst) |"
             )
         );
     }
@@ -2299,11 +2299,11 @@ mod tests {
         let pair = minisign::KeyPair::generate_unencrypted_keypair().unwrap();
         let file = std::env::temp_dir().join(format!("xtask-sign-{}.txt", std::process::id()));
         std::fs::write(&file, "notes").unwrap();
-        let signed = sign(&file, "arke-0.0.1-notes.md", "0.0.1", &pair.sk);
+        let signed = sign(&file, "kn-file-explorer-0.0.1-notes.md", "0.0.1", &pair.sk);
         let _ = std::fs::remove_file(&file);
         let err = signed.unwrap_err().to_string();
         assert!(err.contains("doesn't match"), "{err}");
-        assert!(!root().join("dist/arke-0.0.1-notes.md.minisig").exists());
+        assert!(!root().join("dist/kn-file-explorer-0.0.1-notes.md.minisig").exists());
     }
 
     /// An unencrypted key saved as text and read back (the repository secret) signs what its
@@ -2340,14 +2340,14 @@ mod tests {
 
     #[test]
     fn notes_have_an_asset_per_language() {
-        assert_eq!(notes_asset("0.9.0", "en"), "arke-0.9.0-notes.md");
+        assert_eq!(notes_asset("0.9.0", "en"), "kn-file-explorer-0.9.0-notes.md");
         assert_eq!(
             notes_asset("0.9.0", "zh-TW"),
-            "arke-0.9.0-changelog.zh-TW.md"
+            "kn-file-explorer-0.9.0-changelog.zh-TW.md"
         );
         assert_eq!(
-            trusted_comment("arke-0.9.0.exe", "0.9.0"),
-            "file:arke-0.9.0.exe version:0.9.0"
+            trusted_comment("kn-file-explorer-0.9.0.exe", "0.9.0"),
+            "file:kn-file-explorer-0.9.0.exe version:0.9.0"
         );
     }
 }

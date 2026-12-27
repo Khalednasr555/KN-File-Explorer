@@ -58,6 +58,7 @@ const KNOWN: &[&str] = &[
     "3D Objects",
     "AppData",
     "Arke",
+    "KN File Explorer",
     "Contacts",
     "Desktop",
     "Documents",
@@ -95,8 +96,8 @@ const KNOWN: &[&str] = &[
     "updates",
     // Arke's own files
     "arke.exe",
-    "arke.log",
-    "arke.old.log",
+    "kn-file-explorer.log",
+    "kn-file-explorer.old.log",
     "folder_views.json",
     "index.bin",
     "known_hosts",

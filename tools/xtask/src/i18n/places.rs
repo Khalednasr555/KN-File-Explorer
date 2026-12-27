@@ -16,7 +16,7 @@
 //!   two Chinese ones, a decision of its own that a new UI language doesn't change. They have to
 //!   be languages of the list.
 //! - **The installer.** Inno Setup has the languages of its own translation files
-//!   (`installer/arke.iss`), each added only when this Inno Setup has the file. Each is named as
+//!   (`installer/kn-file-explorer.iss`), each added only when this Inno Setup has the file. Each is named as
 //!   a language of the list, as its code in lower case without the dash (`zhtw`, `ptbr`).
 //! - **The Windows Explorer menu words, the access letters of each menu row** are texts, not
 //!   places: they are in `locales/menus.yml` and checked with the menus' table by the app's
@@ -149,7 +149,7 @@ fn changelogs(found: &mut Vec<String>) {
 }
 
 fn installer(root: &Path, found: &mut Vec<String>) -> Result<()> {
-    let text = read(root, "installer/arke.iss")?;
+    let text = read(root, "installer/kn-file-explorer.iss")?;
     let mut in_languages = false;
     for line in text.lines() {
         if line.starts_with('[') {
@@ -161,7 +161,7 @@ fn installer(root: &Path, found: &mut Vec<String>) -> Result<()> {
                 .any(|lang| lang.code.to_ascii_lowercase().replace('-', "") == name);
             if !known {
                 found.push(format!(
-                    "installer/arke.iss: language {name} is not one of the list"
+                    "installer/kn-file-explorer.iss: language {name} is not one of the list"
                 ));
             }
         }
@@ -184,7 +184,7 @@ mod tests {
         }
         write(".typos.toml", typos);
         std::fs::create_dir_all(dir.path().join("installer")).unwrap();
-        write("installer/arke.iss", iss);
+        write("installer/kn-file-explorer.iss", iss);
         dir
     }
 

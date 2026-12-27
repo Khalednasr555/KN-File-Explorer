@@ -33,10 +33,10 @@ use std::sync::OnceLock;
 
 /// The folder name under each root.
 #[cfg(windows)]
-pub const APP_DIR: &str = "Arke";
+pub const APP_DIR: &str = "KN File Explorer";
 /// The folder name under each root.
 #[cfg(not(windows))]
-pub const APP_DIR: &str = "arke";
+pub const APP_DIR: &str = "kn-file-explorer";
 
 /// The roaming root itself (`%APPDATA%`, `$XDG_CONFIG_HOME`), for what lives outside Arke's
 /// folder, like the Start menu shortcuts.
@@ -230,7 +230,7 @@ pub fn known_hosts_file() -> Option<PathBuf> {
 
 /// `arke.log` in the local folder.
 pub fn log_file() -> Option<PathBuf> {
-    local_file("arke.log")
+    local_file("kn-file-explorer.log")
 }
 
 /// `index.bin` in the cache folder: the search index kept between runs.
@@ -302,7 +302,7 @@ mod tests {
             assert_eq!(settings_file(), None);
         }
         if let Some(dir) = local_dir() {
-            assert_eq!(log_file(), Some(dir.join("arke.log")));
+            assert_eq!(log_file(), Some(dir.join("kn-file-explorer.log")));
             assert_eq!(bin_usage_dir(), Some(dir.join("bin-usage")));
         } else {
             assert_eq!(log_file(), None);

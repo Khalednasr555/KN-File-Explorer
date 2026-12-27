@@ -12,7 +12,7 @@
 //! - `crates/app/assets/brand/arke.ico`: the exe icon (taskbar, title bar, Explorer), multi-size
 //! - `crates/app/assets/brand/arke-32.png`: the sidebar mark (16 px at 2x, small design)
 //! - `crates/app/assets/brand/arke-96.png`: the About page mark (48 px at 2x)
-//! - `installer/wizard-*.bmp`: the installer's images (`installer/arke.iss`) at 100%-200% scaling,
+//! - `installer/wizard-*.bmp`: the installer's images (`installer/kn-file-explorer.iss`) at 100%-200% scaling,
 //!   32-bit with transparency so the wizard's light and dark backgrounds show through
 //! - `packaging/linux/icons/arke-<size>.png`: the Linux tarball's and packages' icons
 //!

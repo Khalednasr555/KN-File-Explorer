@@ -455,7 +455,7 @@ pub fn windows_version() -> Option<(u32, u32, u32)> {
 }
 
 /// The oldest Windows build Arke is made for: Windows 10 version 1809, which the installer asks
-/// for too (`MinVersion` in installer/arke.iss).
+/// for too (`MinVersion` in installer/kn-file-explorer.iss).
 const OLDEST_BUILD: u32 = 17763;
 
 /// Whether this Windows is older than Arke is made for and lacks what its windows need, so that

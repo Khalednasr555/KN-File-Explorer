@@ -78,7 +78,7 @@ jobs:
         id: version
         shell: bash
         run: bash .github/release-tag.sh
-      # The installers (installer/arke.iss) need Inno Setup 6.7.4 or later (#406).
+      # The installers (installer/kn-file-explorer.iss) need Inno Setup 6.7.4 or later (#406).
       - name: install Inno Setup
         uses: ./.github/actions/install-inno-setup # zizmor: ignore[self-repository] actionlint does not accept $/ yet; the checkout above is this commit
       - name: build

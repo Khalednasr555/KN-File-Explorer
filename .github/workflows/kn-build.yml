@@ -1,0 +1,58 @@
+# KN File Explorer (a modified version of Arke, developed by Khaled Nasr):
+# builds the Windows x64 portable exe and Inno Setup installer and uploads
+# them as workflow artifacts. Based on the build job of release.yml, x64 only.
+#
+# Update checks are disabled in this build: release.toml has no repo set, so
+# `cargo xtask build` bakes an empty releases repo into the exe and it never
+# contacts Arke's (or any) download source.
+name: kn-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [kn-file-explorer, main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          shared-key: kn-release-x64
+          workspaces: ". -> target/dist"
+      # `cargo xtask build` regenerates THIRD_PARTY_LICENSES.md with cargo-about;
+      # the exe embeds it for Settings > About > Licenses.
+      - uses: taiki-e/install-action@cfdb7ed4ccc7c7dce37759eae89dc5674b469b39 # v2.90.3
+        with:
+          tool: cargo-about
+      # The installer (installer/kn-file-explorer.iss) needs Inno Setup 6.7.4+.
+      - name: install Inno Setup
+        uses: ./.github/actions/install-inno-setup
+      - name: build KN File Explorer (x64 exe + installer)
+        shell: bash
+        env:
+          ARKE_REQUIRE_SETUP: "1"
+        run: |
+          cargo xtask build stable --arch x64
+          ls -l dist
+      - name: check the artifacts are the KN ones
+        shell: bash
+        run: |
+          ls dist/kn-file-explorer-*-setup.exe
+          ls dist/kn-file-explorer-*.exe | grep -v -- -setup.exe
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kn-file-explorer-windows-x64
+          path: |
+            dist/kn-file-explorer-*.exe
+            dist/kn-file-explorer-*.exe.sha256
+            dist/THIRD_PARTY_LICENSES.md
+          if-no-files-found: error
+          retention-days: 30

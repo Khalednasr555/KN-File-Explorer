@@ -1210,59 +1210,59 @@ archive.wrong_password:
   sk: Heslo je nesprávne
   cs: Heslo není správné
 archive.locked:
-  en: "Arke can't unlock %{format} files that have a password"
-  zh-TW: "Arke 無法解開有密碼的 %{format} 檔"
-  zh-CN: "Arke 无法解开有密码的 %{format} 文件"
-  de: "Arke kann kennwortgeschützte %{format}-Dateien nicht entsperren"
-  es: "Arke no puede desbloquear archivos %{format} con contraseña"
-  pt-BR: "O Arke não consegue desbloquear arquivos %{format} com senha"
-  ja: "Arke ではパスワード付きの %{format} ファイルを解除できません"
-  ru: "Arke не может открыть файлы %{format}, защищенные паролем"
-  fr: "Arke ne peut pas déverrouiller les fichiers %{format} protégés par mot de passe"
-  ko: "Arke에서는 암호가 걸린 %{format} 파일을 풀 수 없습니다"
-  th: "Arke ปลดล็อกไฟล์ %{format} ที่มีรหัสผ่านไม่ได้"
-  vi: "Arke không thể mở khóa tệp %{format} có mật khẩu"
-  it: "Arke non può sbloccare i file %{format} protetti da password"
-  pl: "Arke nie może odblokować plików %{format} chronionych hasłem"
-  uk: "Arke не може відкрити файли %{format}, захищені паролем"
-  sk: "Arke nevie odomknúť súbory %{format} chránené heslom"
-  cs: "Arke neumí odemknout soubory %{format} chráněné heslem"
+  en: "KN File Explorer can't unlock %{format} files that have a password"
+  zh-TW: "KN File Explorer 無法解開有密碼的 %{format} 檔"
+  zh-CN: "KN File Explorer 无法解开有密码的 %{format} 文件"
+  de: "KN File Explorer kann kennwortgeschützte %{format}-Dateien nicht entsperren"
+  es: "KN File Explorer no puede desbloquear archivos %{format} con contraseña"
+  pt-BR: "O KN File Explorer não consegue desbloquear arquivos %{format} com senha"
+  ja: "KN File Explorer ではパスワード付きの %{format} ファイルを解除できません"
+  ru: "KN File Explorer не может открыть файлы %{format}, защищенные паролем"
+  fr: "KN File Explorer ne peut pas déverrouiller les fichiers %{format} protégés par mot de passe"
+  ko: "KN File Explorer에서는 암호가 걸린 %{format} 파일을 풀 수 없습니다"
+  th: "KN File Explorer ปลดล็อกไฟล์ %{format} ที่มีรหัสผ่านไม่ได้"
+  vi: "KN File Explorer không thể mở khóa tệp %{format} có mật khẩu"
+  it: "KN File Explorer non può sbloccare i file %{format} protetti da password"
+  pl: "KN File Explorer nie może odblokować plików %{format} chronionych hasłem"
+  uk: "KN File Explorer не може відкрити файли %{format}, захищені паролем"
+  sk: "KN File Explorer nevie odomknúť súbory %{format} chránené heslom"
+  cs: "KN File Explorer neumí odemknout soubory %{format} chráněné heslem"
 archive.unreadable:
-  en: "Arke can't read this %{format} file"
-  zh-TW: "Arke 無法讀取這個 %{format} 檔"
-  zh-CN: "Arke 无法读取这个 %{format} 文件"
-  de: "Arke kann diese %{format}-Datei nicht lesen"
-  es: "Arke no puede leer este archivo %{format}"
-  pt-BR: "O Arke não consegue ler este arquivo %{format}"
-  ja: "Arke ではこの %{format} ファイルを読み取れません"
-  ru: "Arke не может прочитать этот файл %{format}"
-  fr: "Arke ne peut pas lire ce fichier %{format}"
-  ko: "Arke에서는 이 %{format} 파일을 읽을 수 없습니다"
-  th: "Arke อ่านไฟล์ %{format} นี้ไม่ได้"
-  vi: "Arke không thể đọc tệp %{format} này"
-  it: "Arke non può leggere questo file %{format}"
-  pl: "Arke nie może odczytać tego pliku %{format}"
-  uk: "Arke не може прочитати цей файл %{format}"
-  sk: "Arke nevie prečítať tento súbor %{format}"
-  cs: "Arke neumí přečíst tento soubor %{format}"
+  en: "KN File Explorer can't read this %{format} file"
+  zh-TW: "KN File Explorer 無法讀取這個 %{format} 檔"
+  zh-CN: "KN File Explorer 无法读取这个 %{format} 文件"
+  de: "KN File Explorer kann diese %{format}-Datei nicht lesen"
+  es: "KN File Explorer no puede leer este archivo %{format}"
+  pt-BR: "O KN File Explorer não consegue ler este arquivo %{format}"
+  ja: "KN File Explorer ではこの %{format} ファイルを読み取れません"
+  ru: "KN File Explorer не может прочитать этот файл %{format}"
+  fr: "KN File Explorer ne peut pas lire ce fichier %{format}"
+  ko: "KN File Explorer에서는 이 %{format} 파일을 읽을 수 없습니다"
+  th: "KN File Explorer อ่านไฟล์ %{format} นี้ไม่ได้"
+  vi: "KN File Explorer không thể đọc tệp %{format} này"
+  it: "KN File Explorer non può leggere questo file %{format}"
+  pl: "KN File Explorer nie może odczytać tego pliku %{format}"
+  uk: "KN File Explorer не може прочитати цей файл %{format}"
+  sk: "KN File Explorer nevie prečítať tento súbor %{format}"
+  cs: "KN File Explorer neumí přečíst tento soubor %{format}"
 archive.unsupported_method:
-  en: "Compressed with %{method}, which Arke can't read"
-  zh-TW: "以 %{method} 壓縮，Arke 無法讀取"
-  zh-CN: "以 %{method} 压缩，Arke 无法读取"
-  de: "Mit %{method} komprimiert, das kann Arke nicht lesen"
-  es: Comprimido con %{method}, que Arke no puede leer
-  pt-BR: Compactado com %{method}, que o Arke não consegue ler
-  ja: "%{method} で圧縮されており、Arke では読み取れません"
-  ru: "Сжато методом %{method}, который Arke не может прочитать"
-  fr: "Compressé avec %{method}, qu'Arke ne peut pas lire"
-  ko: "%{method}(으)로 압축되어 있어 Arke에서 읽을 수 없습니다"
-  th: "บีบอัดด้วย %{method} ซึ่ง Arke อ่านไม่ได้"
-  vi: Được nén bằng %{method}, mà Arke không thể đọc
-  it: Compresso con %{method}, che Arke non può leggere
-  pl: Skompresowano metodą %{method}, której Arke nie może odczytać
-  uk: Стиснуто методом %{method}, який Arke не може прочитати
-  sk: Skomprimované metódou %{method}, ktorú Arke nevie prečítať
-  cs: Zkomprimováno metodou %{method}, kterou Arke neumí přečíst
+  en: "Compressed with %{method}, which KN File Explorer can't read"
+  zh-TW: "以 %{method} 壓縮，KN File Explorer 無法讀取"
+  zh-CN: "以 %{method} 压缩，KN File Explorer 无法读取"
+  de: "Mit %{method} komprimiert, das kann KN File Explorer nicht lesen"
+  es: Comprimido con %{method}, que KN File Explorer no puede leer
+  pt-BR: Compactado com %{method}, que o KN File Explorer não consegue ler
+  ja: "%{method} で圧縮されており、KN File Explorer では読み取れません"
+  ru: "Сжато методом %{method}, который KN File Explorer не может прочитать"
+  fr: "Compressé avec %{method}, qu'KN File Explorer ne peut pas lire"
+  ko: "%{method}(으)로 압축되어 있어 KN File Explorer에서 읽을 수 없습니다"
+  th: "บีบอัดด้วย %{method} ซึ่ง KN File Explorer อ่านไม่ได้"
+  vi: Được nén bằng %{method}, mà KN File Explorer không thể đọc
+  it: Compresso con %{method}, che KN File Explorer non può leggere
+  pl: Skompresowano metodą %{method}, której KN File Explorer nie może odczytać
+  uk: Стиснуто методом %{method}, який KN File Explorer не може прочитати
+  sk: Skomprimované metódou %{method}, ktorú KN File Explorer nevie prečítať
+  cs: Zkomprimováno metodou %{method}, kterou KN File Explorer neumí přečíst
 archive.system_missing:
   en: "Opening %{format} files needs Windows 11 version 23H2 or later"
   zh-TW: "開啟 %{format} 檔需要 Windows 11 23H2 以上版本"
@@ -1570,23 +1570,23 @@ archive.fixed_signed:
   sk: Tento súbor zip je podpísaný a jeho zmena by podpis porušila
   cs: Tento soubor zip je podepsán a jeho změna by podpis zneplatnila
 archive.fixed_unknown:
-  en: This zip file has something in it that Arke doesn't know and could lose, so it can't be changed
-  zh-TW: 這個 zip 檔裡有 Arke 不認得、可能會遺失的內容，所以無法更動
-  zh-CN: 此 zip 文件里有 Arke 不认识、可能会丢失的内容，所以无法更改
-  de: Diese ZIP-Datei enthält etwas, das Arke nicht kennt und verlieren könnte, daher kann sie nicht geändert werden
-  es: Este archivo zip contiene algo que Arke no reconoce y que podría perderse, por lo que no se puede modificar
-  pt-BR: Este arquivo zip contém algo que o Arke não reconhece e que poderia se perder, por isso não pode ser alterado
-  ja: この zip ファイルには Arke が認識できず、失われるおそれのある内容が含まれているため、変更できません
-  ru: "В этом ZIP-файле есть данные, которые Arke не распознает и может потерять, поэтому его нельзя изменить"
-  fr: "Ce fichier zip contient quelque chose qu'Arke ne reconnaît pas et pourrait perdre, il ne peut donc pas être modifié"
-  ko: "이 zip 파일에는 Arke가 인식하지 못해 잃을 수 있는 내용이 있어 변경할 수 없습니다"
-  th: "ไฟล์ zip นี้มีบางอย่างที่ Arke ไม่รู้จักและอาจสูญหาย จึงเปลี่ยนไม่ได้"
-  vi: Tệp zip này có thứ mà Arke không nhận ra và có thể làm mất, nên không thể thay đổi
-  it: Questo file zip contiene qualcosa che Arke non conosce e potrebbe perdere, quindi non può essere modificato
-  pl: Ten plik zip zawiera coś, czego Arke nie zna i co mógłby utracić, więc nie można go zmienić
-  uk: У цьому файлі zip є щось невідоме Arke, що може втратитися, тому його не можна змінити
-  sk: Tento súbor zip obsahuje niečo, čo Arke nepozná a mohol by to stratiť, preto sa nedá zmeniť
-  cs: Tento soubor zip obsahuje něco, co Arke nezná a mohl by to ztratit, proto jej nelze změnit
+  en: This zip file has something in it that KN File Explorer doesn't know and could lose, so it can't be changed
+  zh-TW: 這個 zip 檔裡有 KN File Explorer 不認得、可能會遺失的內容，所以無法更動
+  zh-CN: 此 zip 文件里有 KN File Explorer 不认识、可能会丢失的内容，所以无法更改
+  de: Diese ZIP-Datei enthält etwas, das KN File Explorer nicht kennt und verlieren könnte, daher kann sie nicht geändert werden
+  es: Este archivo zip contiene algo que KN File Explorer no reconoce y que podría perderse, por lo que no se puede modificar
+  pt-BR: Este arquivo zip contém algo que o KN File Explorer não reconhece e que poderia se perder, por isso não pode ser alterado
+  ja: この zip ファイルには KN File Explorer が認識できず、失われるおそれのある内容が含まれているため、変更できません
+  ru: "В этом ZIP-файле есть данные, которые KN File Explorer не распознает и может потерять, поэтому его нельзя изменить"
+  fr: "Ce fichier zip contient quelque chose qu'KN File Explorer ne reconnaît pas et pourrait perdre, il ne peut donc pas être modifié"
+  ko: "이 zip 파일에는 KN File Explorer가 인식하지 못해 잃을 수 있는 내용이 있어 변경할 수 없습니다"
+  th: "ไฟล์ zip นี้มีบางอย่างที่ KN File Explorer ไม่รู้จักและอาจสูญหาย จึงเปลี่ยนไม่ได้"
+  vi: Tệp zip này có thứ mà KN File Explorer không nhận ra và có thể làm mất, nên không thể thay đổi
+  it: Questo file zip contiene qualcosa che KN File Explorer non conosce e potrebbe perdere, quindi non può essere modificato
+  pl: Ten plik zip zawiera coś, czego KN File Explorer nie zna i co mógłby utracić, więc nie można go zmienić
+  uk: У цьому файлі zip є щось невідоме KN File Explorer, що може втратитися, тому його не можна змінити
+  sk: Tento súbor zip obsahuje niečo, čo KN File Explorer nepozná a mohol by to stratiť, preto sa nedá zmeniť
+  cs: Tento soubor zip obsahuje něco, co KN File Explorer nezná a mohl by to ztratit, proto jej nelze změnit
 archive.fixed_nested:
   en: This archive is inside another one, so it can't be changed. Items can still be copied out of it.
   zh-TW: 這個壓縮檔在另一個壓縮檔裡，所以無法更動。裡面的項目仍然可以複製出來。

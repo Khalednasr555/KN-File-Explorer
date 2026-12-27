@@ -318,7 +318,7 @@ const MODULES_SHOWN: usize = 40;
 
 /// The line about the libraries other companies made that Arke has loaded.
 pub(super) fn modules_line(modules: &[LoadedModule]) -> String {
-    const LABEL: &str = "- Libraries from other companies in Arke:";
+    const LABEL: &str = "- Libraries from other companies in KN File Explorer:";
     if modules.is_empty() {
         return format!("{LABEL} none\n");
     }

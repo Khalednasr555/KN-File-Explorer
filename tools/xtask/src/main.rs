@@ -1349,7 +1349,9 @@ fn cmd_build(args: &[String]) -> Result<(String, Vec<PathBuf>)> {
         }
         let file_name = exe_name(&version, arch);
         let exe = dist.join(&file_name);
-        let built = target_dir.join(arch.target).join(profile).join("kn-file-explorer.exe");
+        // The cargo bin keeps its internal name `arke` (crates/app/Cargo.toml);
+        // it is packaged/installed as kn-file-explorer.exe.
+        let built = target_dir.join(arch.target).join(profile).join("arke.exe");
         std::fs::copy(&built, &exe)
             .with_context(|| format!("copying {} to {}", built.display(), exe.display()))?;
         let (hash, len) = write_sha256(&exe)?;

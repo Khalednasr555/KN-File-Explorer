@@ -1,6 +1,8 @@
 # KN File Explorer (a modified version of Arke, developed by Khaled Nasr):
 # builds the Windows x64 portable exe and Inno Setup installer and uploads
 # them as workflow artifacts. Based on the build job of release.yml, x64 only.
+# Pushing a tag `kn-v*` additionally publishes a GitHub Release with the exes
+# (the upstream release.yml listens to `v*` tags and does not fire for these).
 #
 # Update checks are disabled in this build: release.toml has no repo set, so
 # `cargo xtask build` bakes an empty releases repo into the exe and it never
@@ -11,9 +13,10 @@ on:
   workflow_dispatch:
   push:
     branches: [kn-file-explorer, main]
+    tags: ["kn-v*"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -40,8 +43,23 @@ jobs:
         env:
           ARKE_REQUIRE_SETUP: "1"
         run: |
-          cargo xtask build stable --arch x64
+          set -o pipefail
+          cargo xtask build stable --arch x64 2>&1 | tee build.log
           ls -l dist
+      # Surface the tail of the build log as annotations so a failure can be
+      # diagnosed from the public API without downloading the full logs.
+      - name: show build failure
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f build.log ]; then
+            grep -aE 'error(\[|:)|Error|failed|panic|Inno Setup' build.log | tail -n 30 | while IFS= read -r line; do
+              echo "::error::${line//%/%25}"
+            done
+            tail -n 20 build.log | while IFS= read -r line; do
+              echo "::error::tail: ${line//%/%25}"
+            done
+          fi
       - name: check the artifacts are the KN ones
         shell: bash
         run: |
@@ -56,3 +74,44 @@ jobs:
             dist/THIRD_PARTY_LICENSES.md
           if-no-files-found: error
           retention-days: 30
+      - name: publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/kn-v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#kn-v}"
+          cat > release-notes.md <<EOF
+          # KN File Explorer $version
+
+          **Developed by Khaled Nasr**
+
+          KN File Explorer is a modified version of [Arke](https://github.com/Koimsurai/Arke)
+          (changed on 2026-12-27: rebranded with its own name, logo and application
+          identity, and built without Arke's download/update source).
+          Arke is Copyright (C) 2026 Koimsurai; the modifications are
+          Copyright (C) 2026 Khaled Nasr. Both are free software under the
+          AGPL-3.0 — see NOTICE and LICENSE in this repository, which contains
+          the corresponding source code. This project is not affiliated with
+          or endorsed by Koimsurai.
+
+          ## Download
+
+          - \`kn-file-explorer-$version-setup.exe\` — installer (recommended)
+          - \`kn-file-explorer-$version.exe\` — portable, runs from any folder
+
+          Each exe has a matching \`.sha256\` file. The exes are not
+          code-signed, so Windows SmartScreen may warn on first run
+          (More info → Run anyway). The app does not check for or
+          download updates by itself.
+          EOF
+          gh release create "$GITHUB_REF_NAME" \
+            --title "KN File Explorer $version" \
+            --notes-file release-notes.md \
+            dist/kn-file-explorer-*.exe \
+            dist/kn-file-explorer-*.exe.sha256 \
+            dist/THIRD_PARTY_LICENSES.md \
+          || gh release upload "$GITHUB_REF_NAME" --clobber \
+            dist/kn-file-explorer-*.exe \
+            dist/kn-file-explorer-*.exe.sha256 \
+            dist/THIRD_PARTY_LICENSES.md

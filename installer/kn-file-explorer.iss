@@ -125,6 +125,7 @@ SetupLogging=yes
 #define LangUk FileExists(CompilerPath + "Languages\Ukrainian.isl")
 #define LangSk FileExists(CompilerPath + "Languages\Slovak.isl")
 #define LangCs FileExists(CompilerPath + "Languages\Czech.isl")
+#define LangAr FileExists(CompilerPath + "Languages\Arabic.isl")
 
 ; A release build sets ARKE_REQUIRE_ALL_LANGUAGES (the install-inno-setup action does), and then a
 ; language whose file is missing stops the build instead of being left out of the installer (#2301).
@@ -179,6 +180,9 @@ SetupLogging=yes
 #if !LangCs
 #error Languages\Czech.isl is missing from Inno Setup
 #endif
+#if !LangAr
+#error Languages\Arabic.isl is missing from Inno Setup
+#endif
 #endif
 
 [Languages]
@@ -231,10 +235,16 @@ Name: "sk"; MessagesFile: "compiler:Languages\Slovak.isl"
 #if LangCs
 Name: "cs"; MessagesFile: "compiler:Languages\Czech.isl"
 #endif
+#if LangAr
+Name: "ar"; MessagesFile: "compiler:Languages\Arabic.isl"
+#endif
 
 [Messages]
 ; The tasks page starts the install (no Ready page), and its button says so.
 en.SelectTasksLabel2=Select the additional tasks you would like Setup to perform while installing [name], then click Install.
+#if LangAr
+ar.SelectTasksLabel2=حدد المهام الإضافية التي تريد أن ينفذها برنامج الإعداد أثناء تثبيت [name]، ثم انقر فوق تثبيت.
+#endif
 #if Arch == "arm64"
 ; What Setup says on a PC `ArchitecturesAllowed` leaves out (a Windows too old has a message of its
 ; own). Its usual text blames the version of Windows (#1507).
@@ -287,6 +297,9 @@ sk.WindowsVersionNotSupported=Toto je verzia KN File Explorer pre ARM64, určen�
 #if LangCs
 cs.WindowsVersionNotSupported=Toto je verze KN File Explorer pro ARM64, určená pro počítače s Windows a procesorem ARM. Tento počítač potřebuje druhou verzi: kn-file-explorer-setup.exe na stejné stránce ke stažení.
 #endif
+#if LangAr
+ar.WindowsVersionNotSupported=هذه نسخة ARM64 من KN File Explorer، لأجهزة Windows ذات معالج ARM. هذا الجهاز يحتاج النسخة الأخرى: kn-file-explorer-setup.exe، في صفحة التنزيل نفسها.
+#endif
 #endif
 
 [CustomMessages]
@@ -338,6 +351,9 @@ sk.KeepSettings=Ponechať nastavenia KN File Explorer, pripnuté priečinky a pr
 #endif
 #if LangCs
 cs.KeepSettings=Ponechat nastavení KN File Explorer, připnuté složky a pracovní prostory pro příště?
+#endif
+#if LangAr
+ar.KeepSettings=هل تريد الاحتفاظ بإعدادات KN File Explorer والمجلدات المثبتة ومساحات العمل للمرة القادمة؟
 #endif
 
 [Tasks]

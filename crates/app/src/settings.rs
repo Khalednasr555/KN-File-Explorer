@@ -973,11 +973,19 @@ impl FolderOrder {
 
 /// UI language: the system's, or one of the languages of `arke_lang`. In settings.json it is
 /// `system` or the language's [`arke_lang::Lang::setting`] (`zh_tw`, `pt_br`, `ja`).
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Language {
-    #[default]
     System,
     Is(&'static arke_lang::Lang),
+}
+
+/// KN File Explorer is Arabic first: a new install starts in Arabic, whatever the system
+/// language is. A language already saved in settings.json is kept as it is, and Settings
+/// can switch to the system's language or any other at any time.
+impl Default for Language {
+    fn default() -> Self {
+        arke_lang::find("ar").map_or(Self::System, Self::Is)
+    }
 }
 
 impl Language {

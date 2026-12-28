@@ -265,6 +265,22 @@ pub const LANGS: &[Lang] = &[
         text_locale: None,
         readme: false,
     },
+    Lang {
+        code: "ar",
+        native: "العربية",
+        system: &["ar"],
+        system_scripts: &[],
+        // Arabic letters join, so underlining one breaks the word's shaping; the key is a
+        // Latin letter written after the text, as (C).
+        keys: AccessKeys::AfterText,
+        // Arabic has more plural forms; KN File Explorer gives it the two the texts have.
+        plural: Plural::OneOther,
+        text_locale: Some(TextLocale {
+            tag: "ar-EG",
+            bare_counts: true,
+        }),
+        readme: false,
+    },
     // xtask i18n add inserts a new language above this line.
 ];
 
@@ -434,6 +450,6 @@ mod tests {
             .filter(|lang| lang.keys_after_text())
             .map(|lang| lang.code)
             .collect();
-        assert_eq!(after, ["zh-TW", "zh-CN", "ja", "ko", "th"]);
+        assert_eq!(after, ["zh-TW", "zh-CN", "ja", "ko", "th", "ar"]);
     }
 }
